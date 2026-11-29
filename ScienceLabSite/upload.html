@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم ScienceLab - إدارة الإصدارات</title>
+<link rel="icon" href="atom.ico">
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+  .container { max-width: 850px; margin: 0 auto; background: #1e293b; padding: 25px; border-radius: 14px; border: 1px solid #334155; }
+  h1 { color: #ffd343; margin-top: 0; font-size: 22px; border-bottom: 1px solid #334155; padding-bottom: 12px; }
+  h3 { color: #38bdf8; margin: 22px 0 10px; font-size: 16px; border-top: 1px solid #334155; padding-top: 15px; }
+  label { display: block; margin-bottom: 6px; font-size: 13px; color: #cbd5e1; }
+  input { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #0f172a; border: 1px solid #475569; border-radius: 8px; color: #fff; font-size: 14px; margin-bottom: 10px; direction: ltr; text-align: left; }
+  input.rtl { direction: rtl; text-align: right; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media(max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .archive-item { background: #0f172a; border: 1px solid #334155; padding: 14px; border-radius: 10px; margin-bottom: 12px; position: relative; }
+  .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; float: left; }
+  .btn-add { background: #475569; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btns button { flex: 1; min-width: 220px; padding: 14px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+  .btn-live { background: #22c55e; color: #052e16; }
+  .btn-gen { background: #3b82f6; color: #fff; }
+  .status { margin-top: 18px; padding: 14px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; font-size: 14px; display: none; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚛️ لوحة إدارة إصدارات ScienceLab</h1>
+  <div class="grid">
+    <div>
+      <label>رقم الإصدار الحالي (Version)</label>
+      <input type="text" id="ver" value="1.70" oninput="autoFillUrls()">
+    </div>
+    <div>
+      <label>مفتاح GitHub Token (للنشر الفوري التلقائي)</label>
+      <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+    </div>
+  </div>
+
+  <h3>1. روابط التحميل المباشرة (تتحدث تلقائياً عند تغيير رقم الإصدار)</h3>
+  <div class="grid">
+    <div>
+      <label>رابط مُثبّت ويندوز (Setup .exe)</label>
+      <input type="text" id="winSetup">
+    </div>
+    <div>
+      <label>رابط النسخة المحمولة (Portable .exe)</label>
+      <input type="text" id="winPort">
+    </div>
+    <div>
+      <label>رابط تطبيق الأندرويد (Android .apk)</label>
+      <input type="text" id="andApk">
+    </div>
+    <div>
+      <label>رابط تطبيق الآيفون (iOS .ipa - اختياري)</label>
+      <input type="text" id="iosIpa">
+    </div>
+  </div>
+
+  <h3>2. إدارة صفحة أرشيف الإصدارات (versions.html)</h3>
+  <div id="archiveList"></div>
+  <button type="button" class="btn-add" onclick="addArchiveRow()">➕ إضافة إصدار جديد إلى الأرشيف</button>
+
+  <div class="btns">
+    <button class="btn-live" onclick="publishToGitHub()">🚀 1. نشر التحديث فوراً على الموقع (GitHub Sync)</button>
+    <button class="btn-gen" onclick="generateAndDownloadFiles()">📥 2. توليد وتحميل ملفات HTML المحدّثة</button>
+  </div>
+  <div id="statusBox" class="status"></div>
+</div>
+
+<script>
+  if (prompt("أدخل الرمز السري للدخول:") !== "scincelab.htmlhff2013") {
+    document.body.innerHTML = "<h1 style='color:red;text-align:center;margin-top:50px'>🚫 غير مصرح بالدخول</h1>";
+    throw new Error("Unauthorized");
+  }
+
+  const BASE = ["https:/", "github.com", "hffhassan", "Scince-Lab", "releases", "download", ""].join("/"); 
+   const API_URL = "https://api.github.com/repos/hffhassan/Scince-Lab/contents/versions.json";
+   const RAW_URL = "https://raw.githubusercontent.com/hffhassan/Scince-Lab/main/versions.json?t=";
+
+  function autoFillUrls() {
+    const v = document.getElementById('ver').value.trim() || '1.70';
+    document.getElementById('winSetup').value = BASE + v + "/Scince.Lab." + v + ".exe";
+    document.getElementById('winPort').value = BASE + v + "/ScienceLab." + v + ".exe";
+    document.getElementById('andApk').value = BASE + v + "/ScienceLab." + v + ".apk";
+  }
+
+  function addArchiveRow(title = "", desc = "") {
+    const container = document.getElementById('archiveList');
+    const div = document.createElement('div');
+    div.className = 'archive-item';
+    div.innerHTML = `
+      <button type="button" class="btn-del" onclick="this.parentElement.remove()">🗑️ حذف</button>
+      <label>عنوان الإصدار وحالته (مثال: الإصدار 1.70 (مستقر))</label>
+      <input type="text" class="rtl arc-title" value="${title}" placeholder="الإصدار 1.70 (مستقر)">
+      <label>وصف الإصدار وملاحظاته (مثال: يشمل نسخ Windows و Android مع تحديثات جديدة)</label>
+      <input type="text" class="rtl arc-desc" value="${desc}" placeholder="يشمل نسخ Windows و Android.">
+    `;
+    container.appendChild(div);
+  }
+
+  function getArchiveData() {
+    const items = [];
+    document.querySelectorAll('.archive-item').forEach(el => {
+      const title = el.querySelector('.arc-title').value.trim();
+      const desc = el.querySelector('.arc-desc').value.trim();
+      if (title) items.push({ title, desc });
+    });
+    return items;
+  }
+
+  window.onload = async () => {
+    const t = localStorage.getItem('sl_gh_token');
+    if (t) document.getElementById('ghToken').value = t;
+    autoFillUrls();
+
+    try {
+      const res = await fetch(RAW_URL + Date.now());
+      if (res.ok) {
+        const d = await res.json();
+        if (d.version) document.getElementById('ver').value = d.version;
+        if (d.winSetup) document.getElementById('winSetup').value = d.winSetup;
+        if (d.winPort) document.getElementById('winPort').value = d.winPort;
+        if (d.andApk) document.getElementById('andApk').value = d.andApk;
+        if (d.iosIpa) document.getElementById('iosIpa').value = d.iosIpa;
+        if (d.archive && d.archive.length > 0) {
+          d.archive.forEach(item => addArchiveRow(item.title, item.desc));
+          return;
+        }
+      }
+    } catch (e) {}
+
+    addArchiveRow("الإصدار 1.70 (مستقر)", "يشمل نسخ Windows و Android بأيقونة الذرة المحدثة.");
+    addArchiveRow("الإصدار 1.70 (نسخة سابقة)", "يشمل نسخ Windows و Android.");
+  };
+
+  function showStatus(msg, isErr = false) {
+    const box = document.getElementById('statusBox');
+    box.style.display = 'block';
+    box.style.borderColor = isErr ? '#ef4444' : '#22c55e';
+    box.innerHTML = msg;
+  }
+
+  async function publishToGitHub() {
+    const token = document.getElementById('ghToken').value.trim();
+    if (!token) return showStatus('❌ يرجى إدخال مفتاح GitHub Token أولاً.', true);
+    localStorage.setItem('sl_gh_token', token);
+
+    const data = {
+      version: document.getElementById('ver').value.trim(),
+      winSetup: document.getElementById('winSetup').value.trim(),
+      winPort: document.getElementById('winPort').value.trim(),
+      andApk: document.getElementById('andApk').value.trim(),
+      iosIpa: document.getElementById('iosIpa').value.trim(),
+      archive: getArchiveData(),
+      updatedAt: new Date().toISOString()
+    };
+
+    showStatus('⏳ جاري تحديث ملف versions.json وأرشيف الإصدارات على GitHub...');
+
+    try {
+      let sha = null;
+      const getRes = await fetch(API_URL, { headers: { Authorization: "token " + token } });
+      if (getRes.ok) sha = (await getRes.json()).sha;
+
+      const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+      const putRes = await fetch(API_URL, {
+        method: 'PUT',
+        headers: { Authorization: "token " + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: "Update to v" + data.version, content: contentBase64, sha: sha || undefined })
+      });
+
+      if (putRes.ok) {
+        showStatus('✅ <b>تم النشر بنجاح!</b> تم تحديث الموقع وصفحة <b>أرشيف الإصدارات</b> للإصدار <b>v' + data.version + '</b>.');
+      } else {
+        const err = await putRes.json();
+        showStatus('❌ فشل النشر: ' + err.message, true);
+      }
+    } catch (e) {
+      showStatus('❌ خطأ في الاتصال: ' + e.message, true);
+    }
+  }
+
+  async function generateAndDownloadFiles() {
+    const v = document.getElementById('ver').value.trim();
+    showStatus('⏳ جاري توليد الصفحات المحدّثة...');
+    const pages = ['index.html', 'downloads.html', 'windows-setup.html', 'windows-portable.html', 'android-apk.html', 'versions.html'];
+    let count = 0;
+
+    for (const page of pages) {
+      try {
+        const res = await fetch(page);
+        if (!res.ok) continue;
+        let html = await res.text();
+        html = html.replace(/1\.\d+/g, v);
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = page;
+        a.click();
+        count++;
+        await new Promise(r => setTimeout(r, 300));
+      } catch (e) {}
+    }
+
+    if (count > 0) showStatus('✅ <b>تم توليد وتحميل ' + count + ' صفحات HTML محدّثة بنجاح!</b>');
+  }
+</script>
+</body>
+</html>
