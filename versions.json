@@ -1,14 +1,16 @@
 {
   "version": "1.70",
-  "winSetup": "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/Scince.Lab.1.70.exe",
-  "winPort": "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.exe",
-  "andApk": "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.apk",
+  "curTitle": "الإصدار 1.70 ",
+  "curDesc": "اضافة قسم الرياضيات الى المختبر",
+  "winSetup": "https://github.com",
+  "winPort": "https://github.com",
+  "andApk": "https://github.com",
   "iosIpa": "",
   "archive": [
     {
-      "title": "الإصدار 1.70",
-      "desc": "اضافة قسم الرياضيات الى المختبر"
+      "title": "الإصدار 1.66 (نسخة مؤرشفة)",
+      "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات."
     }
   ],
-  "updatedAt": "2026-11-29T17:57:17.917Z"
+  "updatedAt": "2026-12-06T20:40:00.000Z"
 }
