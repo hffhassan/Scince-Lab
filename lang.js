@@ -1,4 +1,4 @@
-const dict = {
+﻿const dict = {
   "تحميل ScienceLab": "Download ScienceLab",
   "ملاحظة: لا يتوفر رابط تنزيل لهذا الإصدار، لذا أُلغيت النسخة.": "Note: No download link is available for this release, so this version has been discontinued.",
   "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab Download & Release Center",
@@ -132,7 +132,7 @@ const dict = {
   "يُسمح بتحميل ومشاركة النسخ الرسمية مجاناً.": "Free to download and share official releases for educational and personal use.",
   "خريطة الموقع:": "Site Map:",
   "صفحات الموقع (Pages):": "Site Pages:",
-  "© 2026 مختبر دريد التفاعلي (ScienceLab)": "© 2026 Duraid Interactive Lab (ScienceLab) - All Rights Reserved"
+  "© 2026 مختبر دريد التفاعلي (ScienceLab)": "© 2026 Duraid Interactive Lab (ScienceLab) - All Rights Reserved", "مختبر دريد": "Duraid Lab", "تطبيق الأندرويد (90 MB)": "Android Package (90 MB)", "تطبيق أندرويد | 90 MB": "Android App | 90 MB", "إعداد وتطوير المختبر:": "Lab Preparation & Development:", "الأستاذ دريد الجنابي (𝒟𝓊𝓇𝒶𝒾𝒹 𝒜𝓁𝓀𝒶𝓃𝒶𝒷𝒾) — ماجستير في الكيمياء.": "Mr. Duraid Alkanabi (𝒟𝓊𝓇𝒶𝒾𝒹 𝒜𝓁𝓀𝒶𝓃𝒶𝒷𝒾) — Master of Science in Chemistry.", "تطوير نسخ التنصيب (Windows & Android) والموقع:": "Windows & Android Installers & Website Development:", "الطالب حسن الزهيري (𝐻𝒶𝓈𝓈𝒶𝓃 𝒜𝓁𝓏𝓊𝒽𝒶𝒾𝓇𝒾) — المركز الرسمي لتوزيع ScienceLab.": "Student Hassan Alzuhairi (𝐻𝒶𝓈𝓈𝒶𝓃 𝒜𝓁𝓏𝓊𝒽𝒶𝒾𝓇𝒾) — Official ScienceLab Distribution Center.", "الصفحة الرسمية للأستاذ دريد الجنابي:": "Official Page of Mr. Duraid Alkanabi:", "هل هو مجاني؟": "Is it free?", "نعم.": "Yes.", "هل يعمل أوفلاين؟": "Does it work offline?", "نعم 100%.": "Yes, 100%.", "ويندوز:": "Windows:", "أندرويد:": "Android:", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي (": "Mr. Duraid Alkanabi (", ") — ماجستير في الكيمياء.": ") — Master of Science in Chemistry.", "الطالب حسن الزهيري (": "Student Hassan Alzuhairi (", ") — المركز الرسمي لتوزيع ScienceLab.": ") — Official ScienceLab Distribution Center.", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "ماجستير في الكيمياء": "Master of Science in Chemistry", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المركز الرسمي لتوزيع ScienceLab": "Official ScienceLab Distribution Center", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "ماجستير في الكيمياء": "Master of Science in Chemistry", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المركز الرسمي لتوزيع ScienceLab": "Official ScienceLab Distribution Center", "تطبيق الأندرويد (90 MB)": "Android Package (90 MB)", "تطبيق أندرويد | 90 MB": "Android App | 90 MB", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "الاستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المطور | ScienceLab": "Developer | ScienceLab", "الإصدار": "Version", "الاصدار": "Version", "الأستاذ دريـد الـجـنـابـي": "Mr. Duraid Alkanabi", "الطالب حـسـن الـزهـيـري": "Student Hassan Alzuhairi"
 };
 
 function toggleLang() {
@@ -144,13 +144,13 @@ function toggleLang() {
 function applyLang() {
   if (localStorage.getItem('sl_lang') !== 'en') return;
   document.documentElement.lang = 'en';
-  document.documentElement.dir = 'ltr';
+  document.documentElement.dir = 'ltr'; if (location.pathname.includes('developer')) { document.body.innerHTML = document.body.innerHTML.replace(/الأستاذ\s+دريد\s+الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب\s+حسن\s+الزهيري/g, 'Student Hassan Alzuhairi'); } if (location.pathname.includes('developer')) { document.querySelectorAll('.box p, main p').forEach(p => { p.innerHTML = p.innerHTML.replace(/الأستاذ دريد الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب حسن الزهيري/g, 'Student Hassan Alzuhairi'); }); } Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (document.title.includes(k)) document.title = document.title.replace(k, dict[k]); });
 
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
   let node;
   while ((node = walk.nextNode())) {
     const raw = node.nodeValue.trim();
-    if (raw && dict[raw]) {
+    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } if (false) {
       node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
     }
   }
