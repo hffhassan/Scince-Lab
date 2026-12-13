@@ -14,6 +14,13 @@ main,.box,.c,.hero p,.fi{overflow-wrap:anywhere}
 .nav-toggle{display:none}
 .m>li:focus-within .dd{display:block}
 
+/* touch devices: sub-menus open by tap only (hover and focus would stick open) */
+.m>li.open .dd{display:block}
+@media (hover:none){
+  .m>li:hover .dd,.m>li:focus-within .dd{display:none}
+  .m>li.open .dd{display:block}
+}
+
 /* very large screens */
 @media (min-width:1400px){.nw,.bn .in,main,.fi{max-width:1240px}}
 

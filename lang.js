@@ -1,6 +1,6 @@
 ﻿const dict = {
   "الإعدادات الافتراضية": "Default Settings",
-  "اللغة الإنگليزية / اللغة العربية": "English / Arabic",
+  "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
   "تحكم في الأصوات والأشكال واللغة": "Control sounds, appearance and language",
   "حدة النغمة": "Pitch",
   "نوع الصوت": "Sound type",

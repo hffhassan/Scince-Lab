@@ -2,6 +2,8 @@
 // Uses document-level delegation so it keeps working if lang.js rebuilds the page body.
 (() => {
   const MQ = matchMedia('(max-width: 900px)');
+  const TOUCH = matchMedia('(hover: none)');
+  const touchy = () => MQ.matches || TOUCH.matches;
   const label = open => {
     const en = document.documentElement.lang === 'en';
     return en ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة');
@@ -38,16 +40,18 @@
       if (!open) m.querySelectorAll('li.open').forEach(li => li.classList.remove('open'));
       return;
     }
-    // on small screens the first tap on a parent item expands its sub-menu
+    // touch screens / narrow screens: ONE tap on a parent item opens or closes its sub-menu
+    // (no navigation, no long-press needed)
     const a = e.target.closest('.m>li>a');
-    if (a && MQ.matches && a.nextElementSibling && a.nextElementSibling.classList.contains('dd')) {
-      const li = a.parentElement;
-      if (!li.classList.contains('open')) {
-        e.preventDefault();
-        li.parentElement.querySelectorAll(':scope>li.open').forEach(x => x.classList.remove('open'));
-        li.classList.add('open');
-      }
+    if (a && touchy() && a.nextElementSibling && a.nextElementSibling.classList.contains('dd')) {
+      e.preventDefault();
+      const li = a.parentElement, was = li.classList.contains('open');
+      li.parentElement.querySelectorAll(':scope>li.open').forEach(x => x.classList.remove('open'));
+      if (!was) li.classList.add('open');
+      return;
     }
+    // tap outside the menu closes any open sub-menu
+    if (!e.target.closest('.m')) document.querySelectorAll('.m>li.open').forEach(x => x.classList.remove('open'));
   });
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
