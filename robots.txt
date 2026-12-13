@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://scincelab.pages.dev/sitemap_v2.xml
+Sitemap: https://scincelab.web.app/sitemap.xml
