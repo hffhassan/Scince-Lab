@@ -23,6 +23,8 @@ if (get('fxMotion') === '0') {
   .fx-spotlight .c>*,.fx-spotlight .box>*,.fx-spotlight .hero>*{position:relative;z-index:1}
   .fx-glow .by{animation:fxglow 2.4s ease-in-out infinite}
   body.fx-mouse-light{background-image:radial-gradient(300px circle at var(--fx-mx,-500px) var(--fx-my,-500px),rgba(55,118,171,.15),transparent 78%)!important;background-attachment:fixed}
+  .fx-banner-tap{position:absolute;width:42px;height:42px;border:2px solid rgba(255,211,67,.9);border-radius:50%;transform:translate(-50%,-50%) scale(.35);animation:fx-banner-tap .7s ease-out forwards;pointer-events:none;z-index:1}
+  @keyframes fx-banner-tap{to{transform:translate(-50%,-50%) scale(2.7);opacity:0}}
   :focus-visible{outline:3px solid #ffd343!important;outline-offset:3px}
   .bn{position:relative;overflow:hidden}.bn .in{position:relative}
   .bn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -155,14 +157,29 @@ if (get('fxMotion') === '0') {
   const cursorResponse = get('fxCursor') !== '0';
   const storedCursorPower = Number(get('fxCursorPower') ?? 100);
   const cursorPower = Number.isFinite(storedCursorPower) ? Math.min(2, Math.max(0, storedCursorPower / 100)) : 1;
-  let pointer = null;
+  let pointer = null, touchPointerTimer = 0;
+  const trackPointer = e => {
+    if (!['mouse','touch','pen'].includes(e.pointerType)) return;
+    const rect = bn.getBoundingClientRect();
+    pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(touchPointerTimer);
+      touchPointerTimer = setTimeout(() => { pointer = null; }, 700);
+    }
+  };
   if (cursorResponse) {
-    bn.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const rect = bn.getBoundingClientRect();
-      pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    });
-    bn.addEventListener('pointerleave', () => { pointer = null; });
+    bn.addEventListener('pointermove', trackPointer, { passive: true });
+    bn.addEventListener('pointerdown', e => {
+      trackPointer(e);
+      if (get('fxRipple') === '0' || calm) return;
+      const rect = bn.getBoundingClientRect(), ring = document.createElement('span');
+      ring.className = 'fx-banner-tap';
+      ring.style.left = `${e.clientX - rect.left}px`;
+      ring.style.top = `${e.clientY - rect.top}px`;
+      bn.appendChild(ring);
+      setTimeout(() => ring.remove(), 750);
+    }, { passive: true });
+    bn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pointer = null; });
   }
   let clock = 0;                                    // animation time (ms), scaled by the speed setting
   const SUB = {
@@ -352,18 +369,25 @@ if (get('fxMotion') === '0') {
   document.documentElement.classList.toggle('fx-glow', get('fxGlow') !== '0');
   const mouseLightOn = get('fxMouseLight') !== '0';
   document.body.classList.toggle('fx-mouse-light', mouseLightOn);
-  if (mouseLightOn && !calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    let lightFrame = 0, lightX = 0, lightY = 0;
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || get('fxMouseLight') === '0') return;
+  if (mouseLightOn && !calm) {
+    let lightFrame = 0, lightX = 0, lightY = 0, lightTimer = 0;
+    const updateLight = e => {
+      if (!['mouse','touch','pen'].includes(e.pointerType) || get('fxMouseLight') === '0') return;
       lightX = e.clientX; lightY = e.clientY;
+      document.body.classList.add('fx-mouse-light');
       if (lightFrame) return;
       lightFrame = requestAnimationFrame(() => {
         document.documentElement.style.setProperty('--fx-mx', `${lightX}px`);
         document.documentElement.style.setProperty('--fx-my', `${lightY}px`);
         lightFrame = 0;
       });
-    }, { passive: true });
+      if (e.pointerType !== 'mouse') {
+        clearTimeout(lightTimer);
+        lightTimer = setTimeout(() => document.body.classList.remove('fx-mouse-light'), 900);
+      }
+    };
+    addEventListener('pointermove', updateLight, { passive: true });
+    addEventListener('pointerdown', updateLight, { passive: true });
   }
   document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || get('fxSpotlight') === '0') return;
