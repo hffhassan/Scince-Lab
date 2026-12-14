@@ -22,6 +22,7 @@ if (get('fxMotion') === '0') {
   }
   .fx-spotlight .c>*,.fx-spotlight .box>*,.fx-spotlight .hero>*{position:relative;z-index:1}
   .fx-glow .by{animation:fxglow 2.4s ease-in-out infinite}
+  body.fx-mouse-light{background-image:radial-gradient(300px circle at var(--fx-mx,-500px) var(--fx-my,-500px),rgba(55,118,171,.15),transparent 78%)!important;background-attachment:fixed}
   :focus-visible{outline:3px solid #ffd343!important;outline-offset:3px}
   .bn{position:relative;overflow:hidden}.bn .in{position:relative}
   .bn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -349,6 +350,21 @@ if (get('fxMotion') === '0') {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || get('fxMotion') === '0';
   document.documentElement.classList.toggle('fx-spotlight', get('fxSpotlight') !== '0');
   document.documentElement.classList.toggle('fx-glow', get('fxGlow') !== '0');
+  const mouseLightOn = get('fxMouseLight') !== '0';
+  document.body.classList.toggle('fx-mouse-light', mouseLightOn);
+  if (mouseLightOn && !calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let lightFrame = 0, lightX = 0, lightY = 0;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || get('fxMouseLight') === '0') return;
+      lightX = e.clientX; lightY = e.clientY;
+      if (lightFrame) return;
+      lightFrame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--fx-mx', `${lightX}px`);
+        document.documentElement.style.setProperty('--fx-my', `${lightY}px`);
+        lightFrame = 0;
+      });
+    }, { passive: true });
+  }
   document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || get('fxSpotlight') === '0') return;
     const surface = e.target.closest?.('.c,.box,.hero');

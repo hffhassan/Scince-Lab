@@ -294,6 +294,7 @@ const dict = {
   "تفعيل الصوت": "Sound on",
   "مدى الشرارات": "Spark range",
   "قوة تفاعل المؤشر": "Pointer strength",
+  "إضاءة تتبع الماوس": "Mouse-following light",
   "تطبيق أندرويد": "Android app",
   "إضافة قسم الرياضيات لصفوف المرحلة المتوسطة.": "Added a mathematics section for intermediate grades.",
   "توفير حزم Windows: المثبّت والنسخة المحمولة.": "Added Windows packages: installer and portable version.",
