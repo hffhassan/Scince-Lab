@@ -15,12 +15,19 @@ if (get('fxMotion') === '0') {
   .hb a:hover{transform:translateX(-4px)}
   .fx-r{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:fxr .5s ease-out forwards;pointer-events:none}
   @keyframes fxr{to{transform:scale(1);opacity:0}}
+  .fx-spotlight .c,.fx-spotlight .box,.fx-spotlight .hero{position:relative;isolation:isolate}
+  @media(hover:hover){
+    .fx-spotlight .c::before,.fx-spotlight .box::before,.fx-spotlight .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(220px circle at var(--fx-x,50%) var(--fx-y,50%),rgba(55,118,171,.16),transparent 74%);transition:opacity .2s}
+    .fx-spotlight .c:hover::before,.fx-spotlight .box:hover::before,.fx-spotlight .hero:hover::before{opacity:1}
+  }
+  .fx-spotlight .c>*,.fx-spotlight .box>*,.fx-spotlight .hero>*{position:relative;z-index:1}
+  .fx-glow .by{animation:fxglow 2.4s ease-in-out infinite}
+  :focus-visible{outline:3px solid #ffd343!important;outline-offset:3px}
   .bn{position:relative;overflow:hidden}.bn .in{position:relative}
   .bn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   main{animation:fxin .6s ease-out}
   @keyframes fxin{from{opacity:0;transform:translateY(14px)}}
-  #fx-s{width:32px;height:32px;border-radius:50%;border:1px solid #ffd343;background:transparent;font-size:16px;cursor:pointer}.tb{align-items:center}#fx-s.fx-float{position:fixed;left:10px;top:10px;background:#1e2933;z-index:100}
-  .by{animation:fxglow 2s infinite}
+  #fx-s{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;margin-inline-start:10px;padding:0;border-radius:50%;border:1px solid #ffd343;background:transparent;color:#ffd343;font-size:16px;cursor:pointer}.tb{align-items:center}#fx-s.fx-float{position:fixed;left:10px;top:10px;background:#1e2933;z-index:100}
   @keyframes fxglow{50%{box-shadow:0 0 18px 4px rgba(255,211,67,.8)}}
   .bo{z-index:0;background:linear-gradient(#3776ab,#3776ab) no-repeat right/0 100%;transition:background-size .3s,color .3s,transform .18s}
   .bo:hover{background-size:100% 100%;color:#fff}
@@ -32,7 +39,7 @@ if (get('fxMotion') === '0') {
   .m>li>a::before{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:3px;background:#ffd343;transform:scaleX(0);transition:transform .25s}
   .m>li:hover>a::before{transform:scaleX(1)}
   .fx-p{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:101}
-  @media (prefers-reduced-motion:reduce){main,.fx-r,.by,.bb:active{animation:none}.by,.bb,.bo,.hb a,.hb a::after,.m>li>a::before{transition:none}}`;
+  @media (prefers-reduced-motion:reduce){main,.fx-r,.by,.bb:active{animation:none}.by,.bb,.bo,.hb a,.hb a::after,.m>li>a::before,.m>li>a,.dd a{transition:none}}`;
   document.head.appendChild(css);
 
   // Sounds are synthesized, so no audio files are needed
@@ -66,23 +73,31 @@ if (get('fxMotion') === '0') {
     ['.m>li>a,.dd a', [[800,600,.06,0]]]
   ];
   const sparks = (px, py) => {
+    const storedSpread = Number(get('fxSparkSize') ?? 70);
+    const spread = Number.isFinite(storedSpread) ? Math.min(120, Math.max(30, storedSpread)) : 70;
     for (let i = 0; i < 14; i++) {
       const d = document.createElement('span'), a = i / 14 * Math.PI * 2;
       d.className = 'fx-p';
       d.style.cssText = `left:${px - 4}px;top:${py - 4}px;background:${i % 2 ? '#ffd343' : '#3776ab'}`;
       document.body.appendChild(d);
-      d.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * 70}px,${Math.sin(a) * 70}px) scale(0)`, opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = () => d.remove();
+      if (typeof d.animate === 'function') {
+        d.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * spread}px,${Math.sin(a) * spread}px) scale(0)`, opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = () => d.remove();
+      } else {
+        d.style.transition = 'transform .6s ease-out,opacity .6s ease-out';
+        requestAnimationFrame(() => { d.style.transform = `translate(${Math.cos(a) * spread}px,${Math.sin(a) * spread}px) scale(0)`; d.style.opacity = '0'; });
+        setTimeout(() => d.remove(), 650);
+      }
     }
   };
 
   addEventListener('pointerdown', e => {
-    const el = e.target.closest(HOT + ',button');
-    const ready = unlock();
+    const el = e.target.closest?.(HOT + ',button');
     if (!el) return;
+    const ready = on ? unlock() : Promise.resolve();
     const hit = SOUNDS.find(([q]) => el.matches(q));
-    if (el !== b) ready.then(() => (hit ? hit[1] : [[420,880,.12,0]]).forEach(([f, t, d, w]) => setTimeout(() => tone(f, t, d, .12), w)));
+    if (el !== b && on) ready.then(() => (hit ? hit[1] : [[420,880,.12,0]]).forEach(([f, t, d, w]) => setTimeout(() => tone(f, t, d, .12), w)));
     if (!calm && get('fxSpark') !== '0' && el.matches('.by')) sparks(e.clientX, e.clientY);
-    if (calm || !el.matches('.by,.bb,.bo,.hb a')) return;
+    if (calm || get('fxRipple') === '0' || !el.matches('.by,.bb,.bo,.hb a,.m>li>a,.dd a')) return;
     const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2;
     const d = document.createElement('span');
     d.className = 'fx-r';
@@ -97,16 +112,23 @@ if (get('fxMotion') === '0') {
 
   const b = document.createElement('button');
   b.id = 'fx-s';
+  b.type = 'button';
+  b.className = 'fx-sound-toggle';
   const show = () => {
     b.textContent = on ? '🔊' : '🔇';
-    b.setAttribute('aria-label', on ? 'كتم الصوت' : 'تشغيل الصوت');
+    const english = get('sl_lang') === 'en';
+    b.setAttribute('aria-label', on ? (english ? 'Mute sounds' : 'كتم الصوت') : (english ? 'Turn sounds on' : 'تشغيل الصوت'));
+    b.setAttribute('aria-pressed', String(on));
+    b.title = b.getAttribute('aria-label');
   };
   b.onclick = () => {
     on = !on; show();
     try { localStorage.setItem('fxSound', on ? '1' : '0'); } catch {}
-    unlock().then(() => tone(600, 900, 0.1, 0.1));
+    if (on) unlock().then(() => tone(600, 900, 0.1, 0.1));
   };
   show();
+  const toolbar = document.querySelector('.tb');
+  if (toolbar) toolbar.appendChild(b);
   
 
   // Science symbols drifting behind the page banner: chemistry, physics, biology and maths
@@ -114,6 +136,8 @@ if (get('fxMotion') === '0') {
   const bn = document.querySelector('.bn');
   if (!bn || calm) return;
   const c = document.createElement('canvas'), x = c.getContext('2d');
+  if (!x) return;
+  c.setAttribute('aria-hidden', 'true');
   bn.prepend(c);
   let W = 0, H = 0;
   const size = () => {
@@ -126,6 +150,19 @@ if (get('fxMotion') === '0') {
 
   const T = Math.PI * 2, acc = get('fxAccent') || '#ffd343';
   const FONT = '"Segoe UI","Noto Sans",Tahoma,sans-serif';
+  const connectSymbols = get('fxConnect') !== '0';
+  const cursorResponse = get('fxCursor') !== '0';
+  const storedCursorPower = Number(get('fxCursorPower') ?? 100);
+  const cursorPower = Number.isFinite(storedCursorPower) ? Math.min(2, Math.max(0, storedCursorPower / 100)) : 1;
+  let pointer = null;
+  if (cursorResponse) {
+    bn.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = bn.getBoundingClientRect();
+      pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    });
+    bn.addEventListener('pointerleave', () => { pointer = null; });
+  }
   let clock = 0;                                    // animation time (ms), scaled by the speed setting
   const SUB = {
     chem: { col: '#6ee7c0', pool: ['flask', 'hex', 'txt', 'txt'], txt: ['H\u2082O', 'CO\u2082', 'NaCl', 'O\u2082', 'HCl', 'NaOH'] },
@@ -231,50 +268,101 @@ if (get('fxMotion') === '0') {
     };
   });
 
-  let seen = true, last = performance.now();
-  if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(bn);
-  (function draw(now) {
-    const dt = Math.min(now - last, 50); last = now;
-    if (seen) {
-      clock += dt * (get('fxSpeed') ?? 100) / 100;
-      const v = (get('fxSpeed') ?? 100) / 100;
-      x.clearRect(0, 0, W, H);
-      for (const a of items) {
-        a.x += a.vx * dt * v; a.y += a.vy * dt * v;
-        if (a.x < -.12) a.x = 1.12; else if (a.x > 1.12) a.x = -.12;
-        const m = Math.min(.45, 38 * a.s / H);          // keep the whole symbol inside the banner
-        if (a.y < m) a.y = m; else if (a.y > 1 - m) a.y = 1 - m;
-        x.save();
-        x.translate(a.x * W, a.y * H + Math.sin(clock / 1400 + a.bob) * 4);
-        x.scale(a.s, a.s);
-        x.globalAlpha = a.al; x.strokeStyle = x.fillStyle = a.col; x.lineWidth = 1.5; x.lineCap = x.lineJoin = 'round';
-        D[a.kind](a);
-        x.restore();
-      }
+  let seen = true, last = performance.now(), frame = 0;
+  const stop = () => { if (frame) cancelAnimationFrame(frame); frame = 0; };
+  const start = () => {
+    if (!frame && seen && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
-  })(performance.now());
+  };
+  function draw(now) {
+    frame = 0;
+    if (!seen || document.hidden) return;
+    const dt = Math.min(now - last, 50); last = now;
+    const speed = (get('fxSpeed') ?? 100) / 100;
+    clock += dt * speed;
+    x.clearRect(0, 0, W, H);
+
+    const points = items.map(a => {
+      a.x += a.vx * dt * speed; a.y += a.vy * dt * speed;
+      if (a.x < -.12) a.x = 1.12; else if (a.x > 1.12) a.x = -.12;
+      const m = H ? Math.min(.45, 38 * a.s / H) : .45;
+      if (a.y < m) a.y = m; else if (a.y > 1 - m) a.y = 1 - m;
+      let px = a.x * W, py = a.y * H + Math.sin(clock / 1400 + a.bob) * 4;
+      if (pointer && cursorResponse) {
+        const dx = px - pointer.x, dy = py - pointer.y, distance = Math.hypot(dx, dy);
+        if (distance > 0 && distance < 150 && cursorPower > 0) {
+          const push = (1 - distance / 150) * 15 * cursorPower;
+          px += dx / distance * push;
+          py += dy / distance * push;
+        }
+      }
+      return { x: px, y: py };
+    });
+
+    if (connectSymbols) {
+      x.save(); x.strokeStyle = '#d7eaff'; x.lineWidth = 1;
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const dx = points[i].x - points[j].x, dy = points[i].y - points[j].y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 150) {
+            x.globalAlpha = (1 - distance / 150) * .2;
+            x.beginPath();
+            x.moveTo(points[i].x, points[i].y);
+            x.lineTo(points[j].x, points[j].y);
+            x.stroke();
+          }
+        }
+      }
+      x.restore();
+    }
+
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i], point = points[i];
+      x.save();
+      x.translate(point.x, point.y);
+      x.scale(a.s, a.s);
+      x.globalAlpha = a.al; x.strokeStyle = x.fillStyle = a.col; x.lineWidth = 1.5; x.lineCap = x.lineJoin = 'round';
+      D[a.kind](a);
+      x.restore();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      seen = entries.some(entry => entry.isIntersecting);
+      if (seen) start(); else stop();
+    }).observe(bn);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+  start();
 })();
 
-// Make taps visible: flash the menu, ripple it, and wait briefly before leaving the page
+// Flash menu taps and wait briefly before same-site navigation
 (() => {
   const css = document.createElement('style');
   css.textContent = `.m>li>a,.dd a{position:relative;overflow:hidden;transition:background-color .2s,color .2s}
   .m>li>a.fx-hit,.dd a.fx-hit{background:#ffd343;color:#1e2933}`;
   document.head.appendChild(css);
-  const calm = (matchMedia('(prefers-reduced-motion: reduce)').matches || get('fxMotion') === '0');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || get('fxMotion') === '0';
+  document.documentElement.classList.toggle('fx-spotlight', get('fxSpotlight') !== '0');
+  document.documentElement.classList.toggle('fx-glow', get('fxGlow') !== '0');
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || get('fxSpotlight') === '0') return;
+    const surface = e.target.closest?.('.c,.box,.hero');
+    if (!surface) return;
+    const rect = surface.getBoundingClientRect();
+    surface.style.setProperty('--fx-x', `${e.clientX - rect.left}px`);
+    surface.style.setProperty('--fx-y', `${e.clientY - rect.top}px`);
+  });
 
   addEventListener('pointerdown', e => {
     const a = e.target.closest('.m>li>a,.dd a');
     if (!a) return;
     a.classList.add('fx-hit');
     setTimeout(() => a.classList.remove('fx-hit'), 400);
-    if (calm) return;
-    const r = a.getBoundingClientRect(), s = r.width * 2, d = document.createElement('span');
-    d.className = 'fx-r';
-    d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
-    a.appendChild(d);
-    setTimeout(() => d.remove(), 500);
   });
 
   addEventListener('click', e => {
@@ -282,7 +370,8 @@ if (get('fxMotion') === '0') {
     if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
     if (a.getAttribute('href').startsWith('#') || a.protocol !== location.protocol || a.host !== location.host) return;
     e.preventDefault();
-    setTimeout(() => { location.href = a.href; }, 350);
+    const navigate = () => { location.href = a.href; };
+    if (calm) navigate(); else setTimeout(navigate, 240);
   });
 })();
 
