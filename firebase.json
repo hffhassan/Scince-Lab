@@ -1,219 +1,220 @@
 {
-  "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "headers": [
-      {
-        "source": "**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      }
-    ],
-    "redirects": [
-      {
-        "source": "/index.html",
-        "destination": "/",
-        "type": 301
-      },
-      {
-        "source": "/android-apk.html",
-        "destination": "/android-apk",
-        "type": 301
-      },
-      {
-        "source": "/archive.html",
-        "destination": "/archive",
-        "type": 301
-      },
-      {
-        "source": "/archivedownloads.html",
-        "destination": "/archivedownloads",
-        "type": 301
-      },
-      {
-        "source": "/changelog.html",
-        "destination": "/changelog",
-        "type": 301
-      },
-      {
-        "source": "/developer.html",
-        "destination": "/developer",
-        "type": 301
-      },
-      {
-        "source": "/downloads.html",
-        "destination": "/downloads",
-        "type": 301
-      },
-      {
-        "source": "/faq.html",
-        "destination": "/faq",
-        "type": 301
-      },
-      {
-        "source": "/install-android.html",
-        "destination": "/install-android",
-        "type": 301
-      },
-      {
-        "source": "/install-windows.html",
-        "destination": "/install-windows",
-        "type": 301
-      },
-      {
-        "source": "/portable-guide.html",
-        "destination": "/portable-guide",
-        "type": 301
-      },
-      {
-        "source": "/privacy.html",
-        "destination": "/privacy",
-        "type": 301
-      },
-      {
-        "source": "/requirements.html",
-        "destination": "/requirements",
-        "type": 301
-      },
-      {
-        "source": "/roadmap.html",
-        "destination": "/roadmap",
-        "type": 301
-      },
-      {
-        "source": "/security.html",
-        "destination": "/security",
-        "type": 301
-      },
-      {
-        "source": "/settings.html",
-        "destination": "/settings",
-        "type": 301
-      },
-      {
-        "source": "/terms.html",
-        "destination": "/terms",
-        "type": 301
-      },
-      {
-        "source": "/troubleshooting.html",
-        "destination": "/troubleshooting",
-        "type": 301
-      },
-      {
-        "source": "/uninstall-guide.html",
-        "destination": "/uninstall-guide",
-        "type": 301
-      },
-      {
-        "source": "/versions.html",
-        "destination": "/versions",
-        "type": 301
-      },
-      {
-        "source": "/windows-portable.html",
-        "destination": "/windows-portable",
-        "type": 301
-      },
-      {
-        "source": "/windows-setup.html",
-        "destination": "/windows-setup",
-        "type": 301
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "/android-apk",
-        "destination": "/android-apk.html"
-      },
-      {
-        "source": "/archive",
-        "destination": "/archive.html"
-      },
-      {
-        "source": "/archivedownloads",
-        "destination": "/archivedownloads.html"
-      },
-      {
-        "source": "/changelog",
-        "destination": "/changelog.html"
-      },
-      {
-        "source": "/developer",
-        "destination": "/developer.html"
-      },
-      {
-        "source": "/downloads",
-        "destination": "/downloads.html"
-      },
-      {
-        "source": "/faq",
-        "destination": "/faq.html"
-      },
-      {
-        "source": "/install-android",
-        "destination": "/install-android.html"
-      },
-      {
-        "source": "/install-windows",
-        "destination": "/install-windows.html"
-      },
-      {
-        "source": "/portable-guide",
-        "destination": "/portable-guide.html"
-      },
-      {
-        "source": "/privacy",
-        "destination": "/privacy.html"
-      },
-      {
-        "source": "/requirements",
-        "destination": "/requirements.html"
-      },
-      {
-        "source": "/roadmap",
-        "destination": "/roadmap.html"
-      },
-      {
-        "source": "/security",
-        "destination": "/security.html"
-      },
-      {
-        "source": "/settings",
-        "destination": "/settings.html"
-      },
-      {
-        "source": "/terms",
-        "destination": "/terms.html"
-      },
-      {
-        "source": "/troubleshooting",
-        "destination": "/troubleshooting.html"
-      },
-      {
-        "source": "/uninstall-guide",
-        "destination": "/uninstall-guide.html"
-      },
-      {
-        "source": "/versions",
-        "destination": "/versions.html"
-      },
-      {
-        "source": "/windows-portable",
-        "destination": "/windows-portable.html"
-      },
-      {
-        "source": "/windows-setup",
-        "destination": "/windows-setup.html"
-      }
-    ]
-  }
+    "hosting":  {
+                    "public":  ".",
+                    "ignore":  [
+                                   "firebase.json",
+                                   "**/.*",
+                                   "**/node_modules/**"
+                               ],
+                    "headers":  [
+                                    {
+                                        "source":  "**",
+                                        "headers":  [
+                                                        {
+                                                            "key":  "Cache-Control",
+                                                            "value":  "no-cache"
+                                                        }
+                                                    ]
+                                    }
+                                ],
+                    "redirects":  [
+                                      {
+                                          "source":  "/index.html",
+                                          "destination":  "/",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/android-apk.html",
+                                          "destination":  "/android-apk",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/archive.html",
+                                          "destination":  "/archive",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/archivedownloads.html",
+                                          "destination":  "/archive",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/changelog.html",
+                                          "destination":  "/changelog",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/developer.html",
+                                          "destination":  "/developer",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/downloads.html",
+                                          "destination":  "/downloads",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/faq.html",
+                                          "destination":  "/faq",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/install-android.html",
+                                          "destination":  "/install-android",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/install-windows.html",
+                                          "destination":  "/install-windows",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/portable-guide.html",
+                                          "destination":  "/portable-guide",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/privacy.html",
+                                          "destination":  "/privacy",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/requirements.html",
+                                          "destination":  "/requirements",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/roadmap.html",
+                                          "destination":  "/roadmap",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/security.html",
+                                          "destination":  "/security",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/settings.html",
+                                          "destination":  "/settings",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/terms.html",
+                                          "destination":  "/terms",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/troubleshooting.html",
+                                          "destination":  "/troubleshooting",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/uninstall-guide.html",
+                                          "destination":  "/uninstall-guide",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/versions.html",
+                                          "destination":  "/versions",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/windows-portable.html",
+                                          "destination":  "/windows-portable",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/windows-setup.html",
+                                          "destination":  "/windows-setup",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/archivedownloads",
+                                          "destination":  "/archive",
+                                          "type":  301
+                                      }
+                                  ],
+                    "rewrites":  [
+                                     {
+                                         "source":  "/android-apk",
+                                         "destination":  "/android-apk.html"
+                                     },
+                                     {
+                                         "source":  "/archive",
+                                         "destination":  "/archive.html"
+                                     },
+                                     {
+                                         "source":  "/changelog",
+                                         "destination":  "/changelog.html"
+                                     },
+                                     {
+                                         "source":  "/developer",
+                                         "destination":  "/developer.html"
+                                     },
+                                     {
+                                         "source":  "/downloads",
+                                         "destination":  "/downloads.html"
+                                     },
+                                     {
+                                         "source":  "/faq",
+                                         "destination":  "/faq.html"
+                                     },
+                                     {
+                                         "source":  "/install-android",
+                                         "destination":  "/install-android.html"
+                                     },
+                                     {
+                                         "source":  "/install-windows",
+                                         "destination":  "/install-windows.html"
+                                     },
+                                     {
+                                         "source":  "/portable-guide",
+                                         "destination":  "/portable-guide.html"
+                                     },
+                                     {
+                                         "source":  "/privacy",
+                                         "destination":  "/privacy.html"
+                                     },
+                                     {
+                                         "source":  "/requirements",
+                                         "destination":  "/requirements.html"
+                                     },
+                                     {
+                                         "source":  "/roadmap",
+                                         "destination":  "/roadmap.html"
+                                     },
+                                     {
+                                         "source":  "/security",
+                                         "destination":  "/security.html"
+                                     },
+                                     {
+                                         "source":  "/settings",
+                                         "destination":  "/settings.html"
+                                     },
+                                     {
+                                         "source":  "/terms",
+                                         "destination":  "/terms.html"
+                                     },
+                                     {
+                                         "source":  "/troubleshooting",
+                                         "destination":  "/troubleshooting.html"
+                                     },
+                                     {
+                                         "source":  "/uninstall-guide",
+                                         "destination":  "/uninstall-guide.html"
+                                     },
+                                     {
+                                         "source":  "/versions",
+                                         "destination":  "/versions.html"
+                                     },
+                                     {
+                                         "source":  "/windows-portable",
+                                         "destination":  "/windows-portable.html"
+                                     },
+                                     {
+                                         "source":  "/windows-setup",
+                                         "destination":  "/windows-setup.html"
+                                     }
+                                 ]
+                }
 }

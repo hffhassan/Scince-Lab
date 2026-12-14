@@ -1,4 +1,4 @@
-﻿const dict = {
+const dict = {
   "الإعدادات الافتراضية": "Default Settings",
   "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
   "تحكم في الأصوات والأشكال واللغة": "Control sounds, appearance and language",
@@ -164,6 +164,95 @@
   "خريطة الموقع:": "Site Map:",
   "صفحات الموقع (Pages):": "Site Pages:",
   "جميع الحقوق محفوظة لمختبر دريد التفاعلي | ScienceLab © 2026": "All rights reserved to Duraid Interactive Lab | ScienceLab © 2026", "مختبر دريد": "Duraid Lab", "تطبيق الأندرويد (90 MB)": "Android Package (90 MB)", "تطبيق أندرويد | 90 MB": "Android App | 90 MB", "إعداد وتطوير المختبر:": "Lab Preparation & Development:", "الأستاذ دريد الجنابي (𝒟𝓊𝓇𝒶𝒾𝒹 𝒜𝓁𝓀𝒶𝓃𝒶𝒷𝒾) — ماجستير في الكيمياء.": "Mr. Duraid Alkanabi (𝒟𝓊𝓇𝒶𝒾𝒹 𝒜𝓁𝓀𝒶𝓃𝒶𝒷𝒾) — Master of Science in Chemistry.", "تطوير نسخ التنصيب (Windows & Android) والموقع:": "Windows & Android Installers & Website Development:", "الطالب حسن الزهيري (𝐻𝒶𝓈𝓈𝒶𝓃 𝒜𝓁𝓏𝓊𝒽𝒶𝒾𝓇𝒾) — المركز الرسمي لتوزيع ScienceLab.": "Student Hassan Alzuhairi (𝐻𝒶𝓈𝓈𝒶𝓃 𝒜𝓁𝓏𝓊𝒽𝒶𝒾𝓇𝒾) — Official ScienceLab Distribution Center.", "الصفحة الرسمية للأستاذ دريد الجنابي:": "Official Page of Mr. Duraid Alkanabi:", "هل هو مجاني؟": "Is it free?", "نعم.": "Yes.", "هل يعمل أوفلاين؟": "Does it work offline?", "نعم 100%.": "Yes, 100%.", "ويندوز:": "Windows:", "أندرويد:": "Android:", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي (": "Mr. Duraid Alkanabi (", ") — ماجستير في الكيمياء.": ") — Master of Science in Chemistry.", "الطالب حسن الزهيري (": "Student Hassan Alzuhairi (", ") — المركز الرسمي لتوزيع ScienceLab.": ") — Official ScienceLab Distribution Center.", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "ماجستير في الكيمياء": "Master of Science in Chemistry", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المركز الرسمي لتوزيع ScienceLab": "Official ScienceLab Distribution Center", "مختبر دريد": "Duraid Lab", "ScienceLab | مختبر دريد": "ScienceLab | Duraid Lab", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "ماجستير في الكيمياء": "Master of Science in Chemistry", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المركز الرسمي لتوزيع ScienceLab": "Official ScienceLab Distribution Center", "تطبيق الأندرويد (90 MB)": "Android Package (90 MB)", "تطبيق أندرويد | 90 MB": "Android App | 90 MB", "الأستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "الاستاذ دريد الجنابي": "Mr. Duraid Alkanabi", "الطالب حسن الزهيري": "Student Hassan Alzuhairi", "المطور | ScienceLab": "Developer | ScienceLab", "الإصدار": "Version", "الاصدار": "Version", "الأستاذ دريـد الـجـنـابـي": "Mr. Duraid Alkanabi", "الطالب حـسـن الـزهـيـري": "Student Hassan Alzuhairi"
+,
+  "الصفحة غير موجودة": "Page not found",
+  "قد يكون الرابط قديمًا أو كُتب بطريقة غير صحيحة.": "The link may be outdated or mistyped.",
+  "العودة إلى الرئيسية": "Back to home",
+  "مركز التحميل": "Download center",
+  "تطبيق ScienceLab لأجهزة Android. الحد الأدنى المعلن للتشغيل هو Android 7.0 أو أحدث.": "ScienceLab for Android. The stated minimum requirement is Android 7.0 or later.",
+  "نزّل ملف APK من إصدار المشروع الرسمي على GitHub، ثم اتبع": "Download the APK from the project's official GitHub release, then follow the",
+  "دليل التثبيت": "installation guide",
+  "مثبّت ويندوز": "Windows installer",
+  "الحزمة الرسمية للتثبيت (195 MB).": "Official installer package (195 MB).",
+  "نسخة ويندوز المحمولة": "Windows portable version",
+  "تعمل دون تثبيت (190 MB).": "Runs without installation (190 MB).",
+  "حزمة APK (90 MB).": "APK package (90 MB).",
+  "تُنشر الملفات في صفحة": "Files are published on the",
+  "إصدارات المشروع على GitHub": "project releases on GitHub",
+  "راجع": "See",
+  "إرشادات الأمان": "security guidance",
+  "قبل تشغيل أي ملف.": "before running any file.",
+  "إصدار سابق لأنظمة Windows وAndroid، سبق إضافة قسم الرياضيات.": "An earlier Windows and Android release, from before the mathematics section was added.",
+  "لا يتوفر رابط تنزيل لهذا الإصدار حاليًا. يمكنك تنزيل الإصدار الحالي من": "A download link for this release is currently unavailable. You can get the current release from the",
+  "تاريخ النشر غير موثق في بيانات الإصدار الحالية.": "The release date is not recorded in the current release data.",
+  "هل البرنامج مجاني؟": "Is the program free?",
+  "نعم، تتيح صفحات المشروع تنزيل النسخ الرسمية مجانًا.": "Yes. The project pages offer the official releases for free.",
+  "هل يعمل دون إنترنت؟": "Does it work offline?",
+  "يذكر وصف الإصدار 1.70 أنه يدعم العمل دون اتصال.": "The version 1.70 description says it supports offline use.",
+  "من أين أنزّل الملفات؟": "Where can I download the files?",
+  "ما الحد الأدنى للنظام؟": "What is the minimum system requirement?",
+  "المتطلبات المعلنة هي Windows 7 أو أحدث وAndroid 7.0 أو أحدث؛": "The stated requirements are Windows 7 or later and Android 7.0 or later;",
+  "صفحة المتطلبات": "requirements page",
+  "ماذا أفعل إذا ظهر تحذير أمان؟": "What should I do if I see a security warning?",
+  "لا تتجاوز التحذير قبل التحقق من مصدر الملف. اقرأ": "Do not bypass the warning before verifying the file source. Read the",
+  "صفحة تطبيق Android": "Android app page",
+  "افتح الملف. إذا طلب الجهاز إذن التثبيت من هذا المصدر، راجع اسم التطبيق والمصدر واسمح به لهذا التثبيت فقط. تختلف أسماء القوائم حسب الجهاز وإصدار Android.": "Open the file. If your device asks for permission to install from this source, verify the app and source, then allow it for this installation only. Menu names vary by device and Android version.",
+  "أكمل التثبيت وافتح التطبيق.": "Complete the installation and open the app.",
+  "بعدها، أوقف إذن التثبيت من المصدر نفسه إذا لم تعد تحتاج إليه.": "Afterward, turn off permission to install from that source if you no longer need it.",
+  "استخدم ملفًا من رابط المشروع الرسمي فقط.": "Use a file only from the official project link.",
+  "صفحة مثبت Windows": "Windows installer page",
+  "تأكد أن صفحة التنزيل تقود إلى إصدار المشروع الرسمي على GitHub.": "Make sure the download page leads to the project's official GitHub release.",
+  "افتح الملف الذي نزّلته واتبع خطوات المثبّت.": "Open the downloaded file and follow the installer steps.",
+  "إذا ظهر تحذير SmartScreen، لا تتجاوزه لمجرد إكمال التثبيت. أوقف العملية حتى تتحقق من المصدر وسلامة الملف؛": "If SmartScreen appears, do not bypass it just to complete installation. Stop until you can verify the source and file; see the",
+  "احفظ الملف في مجلد على الحاسوب أو وحدة USB، ثم شغّله من ذلك الموقع.": "Save the file in a folder on your computer or USB drive, then run it from there.",
+  "لا تفصل وحدة USB أثناء تشغيل البرنامج، واحتفظ بنسخة احتياطية من ملفاتك المهمة.": "Do not disconnect the USB drive while the program is running, and keep a backup of important files.",
+  "النسخة المحمولة لا تحتاج إلى تشغيل المثبّت. لم تُوثّق الصفحة الحالية مكان حفظ بيانات البرنامج؛ لا تفترض أنها تُحفظ على وحدة USB.": "The portable version does not require the installer. The current documentation does not specify where program data is stored; do not assume it is saved on the USB drive.",
+  "لا يطلب هذا الموقع من الزائر إنشاء حساب أو إدخال بيانات شخصية، ولا يرسل إعدادات الموقع إلى قاعدة بيانات خاصة به.": "This site does not ask visitors to create an account or enter personal data, and does not send site preferences to its own database.",
+  "يحفظ الموقع تفضيلات مثل اللغة والمظهر والصوت محليًا في مساحة التخزين الخاصة بالمتصفح (localStorage) على جهازك.": "The site stores preferences such as language, appearance, and sound locally in your browser storage (localStorage) on your device.",
+  "تُستضاف الصفحات على Firebase، وتُنشر ملفات التنزيل عبر GitHub. قد تعالج هذه الخدمات بيانات الاتصال اللازمة لتقديم خدماتها وفق سياساتها. راجع": "Pages are hosted on Firebase and downloads are published through GitHub. These services may process connection data as needed to provide their services under their policies. See",
+  "سياسة خصوصية Firebase": "Firebase Privacy Policy",
+  "وبيان خصوصية GitHub": "and GitHub Privacy Statement",
+  "يمكنك حذف التفضيلات المحلية من إعدادات المتصفح.": "You can delete local preferences in your browser settings.",
+  "Windows 7 أو أحدث، وذاكرة RAM بسعة 2 GB على الأقل وفق المعلومات المنشورة حاليًا.": "Windows 7 or later and at least 2 GB RAM, according to the currently published information.",
+  "Android 7.0 أو أحدث وفق المعلومات المنشورة حاليًا.": "Android 7.0 or later, according to the currently published information.",
+  "لم تُنشر بعد معلومات مؤكدة عن المعالج أو معمارية النظام أو المساحة المطلوبة لكل إصدار. راجع": "Confirmed details about processor, system architecture, and required space have not been published for each release. See the",
+  "حجم الحزمة هو حجم التنزيل وليس بالضرورة المساحة النهائية بعد التثبيت.": "Package size is the download size and may differ from the space required after installation.",
+  "تحسينات قادمة": "Upcoming improvements",
+  "تحسين سرعة بدء التشغيل.": "Improve startup speed.",
+  "تقليل حجم الحزم.": "Reduce package sizes.",
+  "لم يُحدّد رقم الإصدار أو موعد النشر لهذه التحسينات بعد.": "The version number and release date for these improvements have not been set.",
+  "تُنشر روابط التنزيل في صفحة إصدارات المشروع الرسمية على GitHub:": "Download links are published on the project's official GitHub Releases page:",
+  "لا تعرض هذه الصفحة حاليًا توقيعًا رقميًا أو بصمات SHA-256 أو تقارير فحص مستقلة؛ لذلك لا يمكنها إثبات سلامة ملف بعينه.": "This page currently provides no digital signature, SHA-256 checksums, or independent scan reports, so it cannot prove the integrity of a particular file.",
+  "تحقق من أن الرابط يعود إلى المشروع الرسمي قبل التنزيل. إذا ظهر تحذير أمني، لا تتجاوزه قبل التحقق من الملف ومصدره. إذا لم تستطع التحقق، ألغِ التشغيل.": "Verify that the link belongs to the official project before downloading. If a security warning appears, do not bypass it before checking the file and source. If you cannot verify them, do not run the file.",
+  "التنزيل والمشاركة": "Downloads and sharing",
+  "تتيح صفحات المشروع تنزيل النسخ الرسمية مجانًا. استخدم روابط المشروع الرسمية عند مشاركة الملفات، ولا تقدّم نسخة معدّلة على أنها النسخة الرسمية.": "The project pages offer official releases for free. Use the official project links when sharing files, and do not present a modified copy as an official release.",
+  "الحقوق والترخيص": "Rights and license",
+  "هذه الصفحة لا تتضمن نص الترخيص الكامل للبرنامج أو شروطًا مفصلة لإعادة الاستخدام. راجع ملفات الإصدار أو صاحب الحقوق قبل إعادة التوزيع أو الاستخدام التجاري.": "This page does not contain the program's full license text or detailed reuse terms. Check the release files or ask the rights holder before redistribution or commercial use.",
+  "التنزيلات الخارجية": "External downloads",
+  "تُستضاف ملفات الإصدارات على GitHub، وقد تخضع خدمات الجهات الخارجية لشروطها وسياساتها الخاصة.": "Release files are hosted on GitHub, and third-party services may be subject to their own terms and policies.",
+  "لم يبدأ التنزيل": "The download did not start",
+  "تحقق من اتصالك، ثم أعد فتح رابط الإصدار الرسمي من": "Check your connection, then reopen the official release link from the",
+  "ظهر تحذير SmartScreen أو برنامج الحماية": "SmartScreen or antivirus showed a warning",
+  "لا تضغط «تشغيل على أي حال» لمجرد تجاوز الرسالة. تحقق من مصدر التنزيل والتوقيع أو البصمة إن توفرت. لا تشغّل الملف إذا تعذر التحقق منه؛": "Do not click “Run anyway” just to bypass the message. Verify the download source and its signature or checksum if available. Do not run the file if you cannot verify it; see the",
+  "تعذر التثبيت": "Installation failed",
+  "تأكد من توافق نظامك مع": "Check that your system meets the",
+  "المتطلبات المعلنة": "stated requirements",
+  "وأعد تنزيل الملف من صفحة المشروع الرسمية إذا كان التنزيل غير مكتمل.": "and download the file again from the official project page if the download was incomplete.",
+  "من مجلد التثبيت شغّل أداة الإزالة": "From the installation folder, run the uninstaller",
+  "أو أزل التطبيق من إعدادات التطبيقات في Windows. لا تحذف مجلدًا قبل نسخ ملفاتك المهمة.": "or remove the app from Windows app settings. Back up important files before deleting folders.",
+  "افتح إعدادات الجهاز، ثم التطبيقات، واختر ScienceLab واضغط إلغاء التثبيت. قد تختلف أسماء القوائم حسب الجهاز.": "Open your device settings, go to Apps, choose ScienceLab, and tap Uninstall. Menu names may vary by device.",
+  "الإصدار 1.70 (مستقر)": "Version 1.70 (Stable)",
+  "يتضمن قسم الرياضيات لصفوف المرحلة المتوسطة، وحزم Windows وAndroid.": "Includes the mathematics section for intermediate grades, with Windows and Android packages.",
+  "عرض روابط التنزيل الرسمية": "View official download links",
+  "النسخة المحمولة لويندوز (190 MB)، وتعمل دون تشغيل المثبّت.": "Windows portable version (190 MB), runs without the installer.",
+  "نزّل الملف من إصدار المشروع الرسمي على GitHub، ثم اتبع": "Download the file from the project's official GitHub release, then follow the",
+  "مثبّت Windows الرسمي (195 MB).": "Official Windows installer (195 MB).",
+  "تطبيق الإعدادات": "Apply settings",
+  "لا يتوفر رابط تنزيل لهذا الإصدار حاليًا.": "A download link for this release is currently unavailable.",
+  "راجع ": "See ",
+  "نزّل": "Download",
+  "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.": "Includes the mathematics section for intermediate grades.",
+  "يُحفظ التغيير محليًا، ثم اضغط «تطبيق الإعدادات» لتفعيله. بعض الخيارات لا تُطبّق إلا بعد إعادة تحميل الصفحة.": "Changes are saved locally. Select Apply settings to activate them. Some options require a page reload."
 };
 
 function toggleLang() {
@@ -193,4 +282,63 @@ function applyLang() {
 
 document.addEventListener('DOMContentLoaded', applyLang);
 
-async function syncLiveReleases(){try{const r=await fetch("https://githubusercontent.com"+Date.now());if(!r.ok)return;const d=await r.json();document.querySelectorAll(".tb span:last-child").forEach(e=>e.textContent="v"+d.version);document.querySelectorAll("a[href*=Scince]").forEach(a=>a.href=d.winSetup);document.querySelectorAll('a[href$=".exe"]').forEach(a=>{if(!a.href.includes("Scince"))a.href=d.winPort});document.querySelectorAll('a[href$=".apk"]').forEach(a=>a.href=d.andApk);if(/\/versions(\.html)?\/?$/.test(location.pathname)){const m=document.querySelector("main");if(m&&d.curTitle)m.innerHTML="<div class=box><h3>"+d.curTitle+"</h3><p>"+(d.curDesc||"")+"</p></div>";}if(/\/archive(\.html)?\/?$/.test(location.pathname)&&Array.isArray(d.archive)){const m=document.querySelector("main");if(m)m.innerHTML=d.archive.map(i=>"<div class=box style=margin-bottom:15px><h3>"+i.title+"</h3><p>"+i.desc+"</p><p style=color:#b91c1c;font-size:0.9em;margin-top:6px>ملاحظة: لا يتوفر رابط تنزيل لهذا الإصدار، لذا أُلغيت النسخة.</p></div>").join("");}}catch(e){}}document.addEventListener("DOMContentLoaded",syncLiveReleases);
+async function syncLiveReleases() {
+  try {
+    const response = await fetch("/versions.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data || typeof data.version !== "string") return;
+    document.querySelectorAll(".tb span:last-child").forEach(el => { el.textContent = "v" + data.version; });
+    document.querySelectorAll("[data-release-url]").forEach(anchor => {
+      const href = data[anchor.dataset.releaseUrl];
+      if (typeof href !== "string") return;
+      try {
+        const parsed = new URL(href);
+        if (parsed.protocol === "https:" && parsed.hostname === "github.com" &&
+            parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/")) {
+          anchor.href = parsed.href;
+        }
+      } catch {}
+    });
+    const isEnglish = localStorage.getItem("sl_lang") === "en";
+    const text = value => isEnglish ? (dict[value] || value) : value;
+    const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+    const main = document.querySelector("main");
+    if (!main) return;
+    if (path === "/versions") {
+      main.replaceChildren();
+      const box = document.createElement("div");
+      box.className = "box";
+      const heading = document.createElement("h3");
+      heading.textContent = text(data.curTitle || ("الإصدار " + data.version));
+      const description = document.createElement("p");
+      description.textContent = text(data.curDesc || "");
+      const link = document.createElement("a");
+      link.href = "/downloads";
+      link.textContent = text("مركز التحميل");
+      box.append(heading, description, link);
+      main.append(box);
+    } else if (path === "/archive" && Array.isArray(data.archive)) {
+      main.replaceChildren();
+      for (const item of data.archive) {
+        const box = document.createElement("div");
+        box.className = "box";
+        const heading = document.createElement("h3");
+        heading.textContent = text(item.title || "");
+        const description = document.createElement("p");
+        description.textContent = text(item.desc || "");
+        const note = document.createElement("p");
+        note.textContent = text("لا يتوفر رابط تنزيل لهذا الإصدار حاليًا.");
+        box.append(heading, description, note);
+        main.append(box);
+      }
+      const archiveLink = document.createElement("a");
+      archiveLink.href = "/downloads";
+      archiveLink.textContent = text("مركز التحميل");
+      main.append(archiveLink);
+    }
+  } catch (error) {
+    console.warn("Could not load release metadata.", error);
+  }
+}
+document.addEventListener("DOMContentLoaded", syncLiveReleases);

@@ -1,7 +1,7 @@
 {
     "version":  "1.70",
     "curTitle":  "الإصدار 1.70 (الأحدث - مستقر)",
-    "curDesc":  "اضافة قسم الرياضيات الى المختبر",
+    "curDesc":  "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.",
     "winSetup":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/Scince.Lab.1.70.exe",
     "winPort":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.exe",
     "andApk":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.apk",
