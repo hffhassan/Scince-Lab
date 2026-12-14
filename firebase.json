@@ -1,4 +1,4 @@
-{
+﻿{
     "hosting":  {
                     "public":  ".",
                     "ignore":  [
@@ -21,6 +21,11 @@
                                       {
                                           "source":  "/index.html",
                                           "destination":  "/",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/androidapk.html",
+                                          "destination":  "/android-apk",
                                           "type":  301
                                       },
                                       {
@@ -137,7 +142,7 @@
                     "rewrites":  [
                                      {
                                          "source":  "/android-apk",
-                                         "destination":  "/android-apk.html"
+                                         "destination":  "/androidapk.html"
                                      },
                                      {
                                          "source":  "/archive",

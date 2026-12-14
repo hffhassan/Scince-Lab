@@ -212,6 +212,9 @@ const dict = {
   "تُستضاف الصفحات على Firebase، وتُنشر ملفات التنزيل عبر GitHub. قد تعالج هذه الخدمات بيانات الاتصال اللازمة لتقديم خدماتها وفق سياساتها. راجع": "Pages are hosted on Firebase and downloads are published through GitHub. These services may process connection data as needed to provide their services under their policies. See",
   "سياسة خصوصية Firebase": "Firebase Privacy Policy",
   "وبيان خصوصية GitHub": "and GitHub Privacy Statement",
+  "و": "and",
+  "بيان خصوصية GitHub": "GitHub Privacy Statement",
+  "جميع الحقوق محفوظة لمختبر دريد التفاعلي": "All rights reserved to Duraid Interactive Lab",
   "يمكنك حذف التفضيلات المحلية من إعدادات المتصفح.": "You can delete local preferences in your browser settings.",
   "Windows 7 أو أحدث، وذاكرة RAM بسعة 2 GB على الأقل وفق المعلومات المنشورة حاليًا.": "Windows 7 or later and at least 2 GB RAM, according to the currently published information.",
   "Android 7.0 أو أحدث وفق المعلومات المنشورة حاليًا.": "Android 7.0 or later, according to the currently published information.",
@@ -290,7 +293,22 @@ const dict = {
   "غيّر الصوت والألوان والحركة": "Change sound, colors, and motion",
   "تفعيل الصوت": "Sound on",
   "مدى الشرارات": "Spark range",
-  "قوة تفاعل المؤشر": "Pointer strength"
+  "قوة تفاعل المؤشر": "Pointer strength",
+  "تطبيق أندرويد": "Android app",
+  "إضافة قسم الرياضيات لصفوف المرحلة المتوسطة.": "Added a mathematics section for intermediate grades.",
+  "توفير حزم Windows: المثبّت والنسخة المحمولة.": "Added Windows packages: installer and portable version.",
+  "توفير حزمة Android.": "Added an Android package.",
+  "دعم العمل دون اتصال بالإنترنت.": "Added offline support.",
+  "انتقل إلى": "Go to",
+  "صفحة الإصدارات السابقة": "previous releases page",
+  "افتح": "Open",
+  "للوصول إلى ملفات إصدارات المشروع الرسمية.": "to access official project release files.",
+  "نزّل ملف APK من": "Download the APK from",
+  "نزّل المثبّت من": "Download the installer from",
+  "وبيان خصوصية GitHub": "and GitHub Privacy Statement",
+  "و": "and",
+  "مُثبِّت ويندوز الرسمي": "Official Windows installer",
+  "Get-FileHash .\\اسم-الملف -Algorithm SHA256": "Get-FileHash .\\filename -Algorithm SHA256"
 };
 
 function toggleLang() {
@@ -308,7 +326,8 @@ function applyLang() {
   let node;
   while ((node = walk.nextNode())) {
     const raw = node.nodeValue.trim();
-    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } if (false) {
+    if (raw && dict[raw]) node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
+    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (k.length > 1 && node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } if (false) {
       node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
     }
   }
