@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -22,7 +22,10 @@
     .nf-credit span{color:#343a40;text-decoration:underline;text-underline-offset:3px}
     @media(max-width:700px){.nf-card{min-height:calc(100vh - 140px);margin:18px 12px;padding:26px 16px}.nf-art{width:min(76vw,330px)}.nf-credit{margin-top:38px}}
   </style>
-</head>
+<script>
+(()=>{let lang="en";try{lang=localStorage.getItem("sl_lang");if(lang!=="en"&&lang!=="ar"){lang="en";localStorage.setItem("sl_lang",lang)}}catch{lang="en"}document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";if(lang==="en"){document.documentElement.classList.add("sl-lang-pending");setTimeout(()=>document.documentElement.classList.remove("sl-lang-pending"),4000)}})();
+</script>
+<style>html.sl-lang-pending body{visibility:hidden}</style></head>
 <body>
   <header class="nf-head"><div class="nf-head-inner"><a class="logo" href="/"><span>ScienceLab</span> | مختبر دريد</a><button class="bb" type="button" onclick="toggleLang()">اللغة الإنكليزية / اللغة العربية</button></div></header>
   <main class="nf-card">
@@ -55,6 +58,8 @@
     <a class="nf-home" href="/">العودة إلى الرئيسية</a>
     <p class="nf-credit">رسمة خاصة بـ <span>ScienceLab</span></p>
   </main>
-  <script src="lang.js?v=20261215"></script>
+  <script src="lang.js?v=20261214-lang-pref"></script>
 </body>
 </html>
+
+

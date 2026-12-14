@@ -315,14 +315,26 @@ const dict = {
   "Get-FileHash .\\اسم-الملف -Algorithm SHA256": "Get-FileHash .\\filename -Algorithm SHA256"
 };
 
+function getLangPreference() {
+  try {
+    const saved = localStorage.getItem('sl_lang');
+    if (saved === 'en' || saved === 'ar') return saved;
+    localStorage.setItem('sl_lang', 'en');
+  } catch {}
+  return 'en';
+}
+
 function toggleLang() {
-  const next = localStorage.getItem('sl_lang') === 'en' ? 'ar' : 'en';
-  localStorage.setItem('sl_lang', next);
+  const next = getLangPreference() === 'en' ? 'ar' : 'en';
+  try { localStorage.setItem('sl_lang', next); } catch {}
   location.reload();
 }
 
 function applyLang() {
-  if (localStorage.getItem('sl_lang') !== 'en') return;
+  if (getLangPreference() !== 'en') {
+    document.documentElement.classList.remove('sl-lang-pending');
+    return;
+  }
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr'; if (location.pathname.includes('developer')) { document.body.innerHTML = document.body.innerHTML.replace(/الأستاذ\s+دريد\s+الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب\s+حسن\s+الزهيري/g, 'Student Hassan Alzuhairi'); } if (location.pathname.includes('developer')) { document.querySelectorAll('.box p, main p').forEach(p => { p.innerHTML = p.innerHTML.replace(/الأستاذ دريد الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب حسن الزهيري/g, 'Student Hassan Alzuhairi'); }); } Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (document.title.includes(k)) document.title = document.title.replace(k, dict[k]); });
 
@@ -339,9 +351,10 @@ function applyLang() {
     if (inp.placeholder === 'اسم النسخة') inp.placeholder = 'Release Name';
     if (inp.placeholder === 'رابط التحميل') inp.placeholder = 'Download URL';
   });
+  document.documentElement.classList.remove('sl-lang-pending');
 }
 
-document.addEventListener('DOMContentLoaded', applyLang);
+applyLang();
 
 async function syncLiveReleases() {
   try {
