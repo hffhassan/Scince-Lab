@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -7,13 +7,54 @@
   <title>الصفحة غير موجودة | ScienceLab</title>
   <link rel="icon" href="atom.ico">
   <link rel="stylesheet" href="style.css?v=20261215">
+  <style>
+    body{background:#f3f6fa;color:#252d39}
+    .nf-head{background:#1e3a5f;border-bottom:3px solid #ffd343;padding:17px 5%}
+    .nf-head .nf-head-inner{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .nf-head .logo{color:#fff}
+    .nf-card{max-width:1440px;min-height:clamp(650px,76vh,1050px);margin:38px auto;padding:28px 24px 42px;background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .nf-art{width:min(38vw,380px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 14px 18px rgba(30,58,95,.12))}
+    .nf-card h1{font-size:clamp(1.5rem,2.4vw,2rem);margin:4px 0 22px;color:#343a40}
+    .nf-card .nf-link{color:#3776ab;font-size:clamp(1.05rem,1.6vw,1.4rem);text-decoration:underline;text-underline-offset:4px}
+    .nf-card .nf-link:hover{color:#b77900}
+    .nf-card .nf-home{margin-top:16px;color:#4b5563;font-size:.98rem}
+    .nf-credit{margin-top:50px;color:#67717b;font-size:.95rem}
+    .nf-credit span{color:#343a40;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:700px){.nf-card{min-height:calc(100vh - 140px);margin:18px 12px;padding:26px 16px}.nf-art{width:min(76vw,330px)}.nf-credit{margin-top:38px}}
+  </style>
 </head>
 <body>
-  <header><div class="nw"><a class="logo" href="/">ScienceLab | مختبر دريد</a></div></header>
-  <main><div class="box" style="max-width:680px;margin:48px auto;text-align:center">
-    <h1>404 — الصفحة غير موجودة</h1>
-    <p>قد يكون الرابط قديمًا أو كُتب بطريقة غير صحيحة.</p><button class="bb" type="button" onclick="toggleLang()">اللغة الإنكليزية / اللغة العربية</button>
-    <p><a class="by" href="/">العودة إلى الرئيسية</a> <a class="bb" href="/downloads">مركز التحميل</a></p>
-  </div></main>
-<script src="lang.js?v=20261215"></script></body>
+  <header class="nf-head"><div class="nf-head-inner"><a class="logo" href="/"><span>ScienceLab</span> | مختبر دريد</a><button class="bb" type="button" onclick="toggleLang()">اللغة الإنكليزية / اللغة العربية</button></div></header>
+  <main class="nf-card">
+    <svg class="nf-art" viewBox="0 0 400 400" role="img" aria-label="ScienceLab atom and flask 404 illustration">
+      <defs>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f7ff"/><stop offset="1" stop-color="#b9def5"/></linearGradient>
+        <linearGradient id="solution" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd343"/><stop offset="1" stop-color="#f3a92e"/></linearGradient>
+        <clipPath id="flask-clip"><path d="M168 152h64v40l70 112c10 17-2 39-22 39H120c-20 0-32-22-22-39l70-112z"/></clipPath>
+      </defs>
+      <circle cx="200" cy="200" r="175" fill="#eef7fc"/>
+      <g fill="none" stroke="#3776ab" stroke-width="6" opacity=".72">
+        <ellipse cx="200" cy="171" rx="137" ry="54"/>
+        <ellipse cx="200" cy="171" rx="137" ry="54" transform="rotate(60 200 171)"/>
+        <ellipse cx="200" cy="171" rx="137" ry="54" transform="rotate(-60 200 171)"/>
+      </g>
+      <circle cx="200" cy="171" r="15" fill="#ffd343" stroke="#1e3a5f" stroke-width="6"/>
+      <circle cx="74" cy="159" r="9" fill="#ffd343"/><circle cx="309" cy="98" r="8" fill="#3776ab"/><circle cx="296" cy="256" r="7" fill="#f3a92e"/>
+      <path d="M168 152h64v40l70 112c10 17-2 39-22 39H120c-20 0-32-22-22-39l70-112z" fill="url(#glass)" stroke="#1e3a5f" stroke-width="9" stroke-linejoin="round"/>
+      <g clip-path="url(#flask-clip)">
+        <path d="M105 259c40-17 69 15 105 0s62 14 100-2v103H105z" fill="url(#solution)"/>
+        <path d="M109 258c36-16 64 13 98 0s63 14 99-2" fill="none" stroke="#d78b16" stroke-width="5"/>
+        <circle cx="151" cy="290" r="7" fill="#fff" opacity=".75"/><circle cx="245" cy="315" r="5" fill="#fff" opacity=".7"/>
+      </g>
+      <path d="M168 152h64M176 169h48" fill="none" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/>
+      <text x="200" y="293" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="43" font-weight="900" fill="#1e3a5f">404</text>
+      <text x="200" y="318" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="2" fill="#1e3a5f">PAGE NOT FOUND</text>
+    </svg>
+    <h1>ما لقينا صفحتك</h1>
+    <a class="nf-link" href="/developer">صفحة المطور</a>
+    <a class="nf-home" href="/">العودة إلى الرئيسية</a>
+    <p class="nf-credit">رسمة خاصة بـ <span>ScienceLab</span></p>
+  </main>
+  <script src="lang.js?v=20261215"></script>
+</body>
 </html>
