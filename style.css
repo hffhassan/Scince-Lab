@@ -63,3 +63,6 @@ main,.box,.c,.hero p,.fi{overflow-wrap:anywhere}
   .logo{font-size:1.1rem}
   .hb a{font-size:.82rem;padding:9px 10px}
 }
+
+main ul,main ol{margin-block:12px;padding-inline-start:1.5rem}
+

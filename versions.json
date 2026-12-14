@@ -12,5 +12,10 @@
                         "title":  "الإصدار 1.66 (نسخة مؤرشفة)"
                     }
                 ],
-    "updatedAt":  "2026-12-06T17:42:07.513Z"
+    "updatedAt":  "2026-12-06T17:42:07.513Z",
+    "sha256":  {
+                   "winPort":  "63667eec0c08a2b6214919ae1a67be1def04dad20fd08d31b2b0045303e832db",
+                   "andApk":  "e740f9a224efd116b15e63745da3a98625f2f669a8f2452ca85e8518a7eabb8e",
+                   "winSetup":  "8e71517553f8a327b967dcc8fd45e43a81cb885295aafd8255b849ed419fd7af"
+               }
 }

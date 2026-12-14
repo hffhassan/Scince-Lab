@@ -252,7 +252,14 @@ const dict = {
   "راجع ": "See ",
   "نزّل": "Download",
   "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.": "Includes the mathematics section for intermediate grades.",
-  "يُحفظ التغيير محليًا، ثم اضغط «تطبيق الإعدادات» لتفعيله. بعض الخيارات لا تُطبّق إلا بعد إعادة تحميل الصفحة.": "Changes are saved locally. Select Apply settings to activate them. Some options require a page reload."
+  "يُحفظ التغيير محليًا، ثم اضغط «تطبيق الإعدادات» لتفعيله. بعض الخيارات لا تُطبّق إلا بعد إعادة تحميل الصفحة.": "Changes are saved locally. Select Apply settings to activate them. Some options require a page reload.",
+  "بصمة SHA-256:": "SHA-256 checksum:",
+  "بصمات SHA-256 للإصدار 1.70": "Version 1.70 SHA-256 checksums",
+  "نسخة Windows المحمولة": "Windows portable version",
+  "مثبّت Windows": "Windows installer",
+  "لمقارنة البصمة بعد التنزيل، احسب SHA-256 للملف وقارنه بالقيمة المطابقة أعلاه. في Windows يمكن استخدام الأمر": "To compare a checksum after downloading, calculate the file's SHA-256 and compare it with the matching value above. On Windows, use the command",
+  "في PowerShell. يجب أن تتطابق كل الأحرف.": "in PowerShell. Every character must match.",
+  "تطابق البصمة يؤكد أن الملف يطابق القيمة المنشورة، لكنه لا يثبت وحده أن الملف آمن أو أن مصدر البصمة موثوق. لا تعرض الصفحة حاليًا توقيعًا رقميًا أو تقارير فحص مستقلة. إذا ظهر تحذير أمني، لا تتجاوزه قبل التحقق من المصدر؛ وإذا تعذّر التحقق، لا تشغّل الملف.": "A matching checksum confirms that the file matches the published value, but does not by itself prove the file is safe or that the checksum source is trustworthy. This page currently provides no digital signature or independent scan reports. If a security warning appears, do not bypass it before verifying the source; if you cannot verify it, do not run the file."
 };
 
 function toggleLang() {
@@ -300,7 +307,13 @@ async function syncLiveReleases() {
         }
       } catch {}
     });
-    const isEnglish = localStorage.getItem("sl_lang") === "en";
+    const checksums = data.sha256 || {};
+    document.querySelectorAll("[data-release-sha256]").forEach(el => {
+      const hash = checksums[el.dataset.releaseSha256];
+      if (typeof hash === "string" && /^[a-f0-9]{64}$/i.test(hash)) {
+        el.textContent = hash.toLowerCase();
+      }
+    });    const isEnglish = localStorage.getItem("sl_lang") === "en";
     const text = value => isEnglish ? (dict[value] || value) : value;
     const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
     const main = document.querySelector("main");
