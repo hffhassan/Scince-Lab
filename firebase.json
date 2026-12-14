@@ -25,12 +25,12 @@
                                       },
                                       {
                                           "source":  "/androidapk.html",
-                                          "destination":  "/android-apk",
+                                          "destination":  "/androidapk",
                                           "type":  301
                                       },
                                       {
                                           "source":  "/android-apk.html",
-                                          "destination":  "/android-apk",
+                                          "destination":  "/androidapk",
                                           "type":  301
                                       },
                                       {
@@ -65,17 +65,17 @@
                                       },
                                       {
                                           "source":  "/install-android.html",
-                                          "destination":  "/install-android",
+                                          "destination":  "/installandroid",
                                           "type":  301
                                       },
                                       {
                                           "source":  "/install-windows.html",
-                                          "destination":  "/install-windows",
+                                          "destination":  "/installwindows",
                                           "type":  301
                                       },
                                       {
                                           "source":  "/portable-guide.html",
-                                          "destination":  "/portable-guide",
+                                          "destination":  "/portableguide",
                                           "type":  301
                                       },
                                       {
@@ -115,7 +115,7 @@
                                       },
                                       {
                                           "source":  "/uninstall-guide.html",
-                                          "destination":  "/uninstall-guide",
+                                          "destination":  "/uninstallguide",
                                           "type":  301
                                       },
                                       {
@@ -125,23 +125,58 @@
                                       },
                                       {
                                           "source":  "/windows-portable.html",
-                                          "destination":  "/windows-portable",
+                                          "destination":  "/windowsportable",
                                           "type":  301
                                       },
                                       {
                                           "source":  "/windows-setup.html",
-                                          "destination":  "/windows-setup",
+                                          "destination":  "/windowssetup",
                                           "type":  301
                                       },
                                       {
                                           "source":  "/archivedownloads",
                                           "destination":  "/archive",
                                           "type":  301
+                                      },
+                                      {
+                                          "source":  "/android-apk",
+                                          "destination":  "/androidapk",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/install-android",
+                                          "destination":  "/installandroid",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/install-windows",
+                                          "destination":  "/installwindows",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/portable-guide",
+                                          "destination":  "/portableguide",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/uninstall-guide",
+                                          "destination":  "/uninstallguide",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/windows-portable",
+                                          "destination":  "/windowsportable",
+                                          "type":  301
+                                      },
+                                      {
+                                          "source":  "/windows-setup",
+                                          "destination":  "/windowssetup",
+                                          "type":  301
                                       }
                                   ],
                     "rewrites":  [
                                      {
-                                         "source":  "/android-apk",
+                                         "source":  "/androidapk",
                                          "destination":  "/androidapk.html"
                                      },
                                      {
@@ -165,16 +200,16 @@
                                          "destination":  "/faq.html"
                                      },
                                      {
-                                         "source":  "/install-android",
-                                         "destination":  "/install-android.html"
+                                         "source":  "/installandroid",
+                                         "destination":  "/installandroid.html"
                                      },
                                      {
-                                         "source":  "/install-windows",
-                                         "destination":  "/install-windows.html"
+                                         "source":  "/installwindows",
+                                         "destination":  "/installwindows.html"
                                      },
                                      {
-                                         "source":  "/portable-guide",
-                                         "destination":  "/portable-guide.html"
+                                         "source":  "/portableguide",
+                                         "destination":  "/portableguide.html"
                                      },
                                      {
                                          "source":  "/privacy",
@@ -205,20 +240,20 @@
                                          "destination":  "/troubleshooting.html"
                                      },
                                      {
-                                         "source":  "/uninstall-guide",
-                                         "destination":  "/uninstall-guide.html"
+                                         "source":  "/uninstallguide",
+                                         "destination":  "/uninstallguide.html"
                                      },
                                      {
                                          "source":  "/versions",
                                          "destination":  "/versions.html"
                                      },
                                      {
-                                         "source":  "/windows-portable",
-                                         "destination":  "/windows-portable.html"
+                                         "source":  "/windowsportable",
+                                         "destination":  "/windowsportable.html"
                                      },
                                      {
-                                         "source":  "/windows-setup",
-                                         "destination":  "/windows-setup.html"
+                                         "source":  "/windowssetup",
+                                         "destination":  "/windowssetup.html"
                                      }
                                  ]
                 }
