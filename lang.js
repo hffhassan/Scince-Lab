@@ -1,4 +1,5 @@
 const dict = {
+  "للحصول على": "to get the",
   "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.": "The latest version of ScienceLab for Windows and Android.",
   "الإعدادات الافتراضية": "Default Settings",
   "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
