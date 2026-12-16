@@ -120,6 +120,7 @@ const dict = {
   "صفحة تحميل الإصدار الحالي (v1.70)": "Current Release (v1.70) Download Page",
   "ملاحظة: يُنصح بتحميل أحدث إصدار (v1.70) للحصول على كافة المميزات والتحسينات.": "Note: It is recommended to download the latest version (v1.70) for all features and improvements.",
   "سجل التغييرات والتحديثات": "Release Changelog",
+  "الإصدار 1.70": "Version 1.70",
   "الإصدار 2.0": "Version 2.0",
   "إصلاح بعض المشاكل وتحسين استقرار البرنامج.": "Fixed some issues and improved application stability.",
   "إضافة نسخة iOS لاحقًا.": "An iOS version was added later.",
