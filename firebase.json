@@ -5,9 +5,7 @@
         "ignore": [
             "firebase.json",
             "**/.*",
-            "**/node_modules/**",
-            "ios-app/**"
-        ],
+            "**/node_modules/**",        ],
         "headers": [
             {
                 "source": "**",
@@ -201,12 +199,7 @@
                 "type": 301
             }
         ],
-        "rewrites": [
-            {
-                "source": "/iosapp",
-                "destination": "/iosapp.html"
-            },
-            {
+        "rewrites": [            {
                 "source": "/androidapk",
                 "destination": "/androidapk.html"
             },
