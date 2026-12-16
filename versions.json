@@ -2,8 +2,8 @@
     "version": "1.70",
     "curTitle": "الإصدار 1.70 (الأحدث - مستقر)",
     "curDesc": "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.",
-    "winSetup": "https://download851.mediafire.com/7z60j0fthm8g2lTHu5bzd6Cd5gKh2ItQ2Kara2n62e0QD4E-Np5fEd5KS5mJUFlSKWQFwlcgk7xynYVBF7__XD2Rmhz_R7OTmnkGWA5QI_gJzJpDnIVB2CUoeFZRYlCvg8ZAPdJSswBZc16OP_Wdr7lEVNqGpBFUvc16jchWWzpeT_qU/mnf21rdcvuxmdzn/Scince+Lab+1.70.exe",
-    "andApk": "https://download856.mediafire.com/vp4lasqit1xgNWwVBsJqFZeeu7FuNUs1vv2tYJn0aN1c5K8DldmnnNJh6XZ7gBrxEL2K4qU1e6gDOs7kZnOKRVhJmSr7zFWseLs9i49YBIPHM7lkqynFSdyMqu0pbIVcgwzzi5Os6QUSYGm0-VwOyd-fgthniuUI_j32CbOoc1uHAbdw/s2a49x5dq7pvhym/ScienceLab+1.70.apk",
+    "winSetup": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScienceLab.2.0.exe",
+    "andApk": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScinceLab.2.0.apk",
     "archive": [
         {
             "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
