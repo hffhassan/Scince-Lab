@@ -1,13 +1,13 @@
 {
   "version": "2.0",
-  "curTitle": "الإصدار 2.0 (الأحدث - مستقر)",
+  "curTitle": "الإصدار 2.0",
   "curDesc": "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.",
   "winSetup": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScienceLab.2.0.exe",
   "andApk": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScinceLab.2.0.apk",
   "archive": [
     {
       "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
-      "title": "الإصدار 1.66 (نسخة مؤرشفة)"
+      "title": "الإصدار 1.66"
     }
   ],
   "updatedAt": "2026-12-16T18:09:33.287Z",
