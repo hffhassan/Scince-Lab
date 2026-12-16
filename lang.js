@@ -131,6 +131,8 @@ const dict = {
   "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.": "The previous stable release for Windows and Android, including the mathematics section for intermediate grades.",
   "الإصدار 1.70": "Version 1.70",
   "الإصدار 2.0": "Version 2.0",
+  زة\
+    
   "إصلاح بعض المشاكل وتحسين استقرار البرنامج.": "Fixed some issues and improved application stability.",
   "إضافة نسخة iOS لاحقًا.": "An iOS version was added later.",
   "التحسينات البرمجية": "Software Improvements",
@@ -179,6 +181,7 @@ const dict = {
 ,
   "الصفحة غير موجودة": "Page not found",
   "قد يكون الرابط قديمًا أو كُتب بطريقة غير صحيحة.": "The link may be outdated or mistyped.",
+ "للحصول على": "to get the",
   "العودة إلى الرئيسية": "Back to home",
   "مركز التحميل": "Download center",
   "تطبيق ScienceLab لأجهزة Android. الحد الأدنى المعلن للتشغيل هو Android 7.0 أو أحدث.": "ScienceLab for Android. The stated minimum requirement is Android 7.0 or later.",
