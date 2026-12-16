@@ -120,7 +120,7 @@ const dict = {
   "صفحة تحميل الإصدار الحالي (v1.70)": "Current Release (v1.70) Download Page",
   "ملاحظة: يُنصح بتحميل أحدث إصدار (v1.70) للحصول على كافة المميزات والتحسينات.": "Note: It is recommended to download the latest version (v1.70) for all features and improvements.",
   "سجل التغييرات والتحديثات": "Release Changelog",
-  "النسخ السابقة من برنامج مختبر دريد التفاعلي — ScienceLab": "Previous releases of Duraid Interactive Lab — ScienceLab"
+  "النسخ السابقة من برنامج مختبر دريد التفاعلي — ScienceLab": "Previous releases of Duraid Interactive Lab — ScienceLab",
   "الإصدارات السابقة من ScienceLab وروابط تنزيلها الرسمية.": "Previous ScienceLab releases and their official download links.",
   "لا تتوفر روابط تنزيل لهذا الإصدار حاليًا. يمكنك الانتقال إلى": "Download links for this release are currently unavailable. You can visit the",
   "الإصدار الأولي المستقر لأنظمة Windows وAndroid قبل إضافة مختبر الرياضيات.": "The initial stable release for Windows and Android, before the Mathematics Lab was added.",
