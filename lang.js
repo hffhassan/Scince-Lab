@@ -416,24 +416,6 @@ async function syncLiveReleases() {
       link.textContent = text("مركز التحميل");
       box.append(heading, description, link);
       main.append(box);
-    } else if (path === "/archive" && Array.isArray(data.archive)) {
-      main.replaceChildren();
-      for (const item of data.archive) {
-        const box = document.createElement("div");
-        box.className = "box";
-        const heading = document.createElement("h3");
-        heading.textContent = text(item.title || "");
-        const description = document.createElement("p");
-        description.textContent = text(item.desc || "");
-        const note = document.createElement("p");
-        note.textContent = text("لا يتوفر رابط تنزيل لهذا الإصدار حاليًا.");
-        box.append(heading, description, note);
-        main.append(box);
-      }
-      const archiveLink = document.createElement("a");
-      archiveLink.href = "/downloads";
-      archiveLink.textContent = text("مركز التحميل");
-      main.append(archiveLink);
     }
   } catch (error) {
     console.warn("Could not load release metadata.", error);
