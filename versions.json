@@ -1,18 +1,18 @@
 {
-    "version": "1.70",
-    "curTitle": "الإصدار 1.70 (الأحدث - مستقر)",
-    "curDesc": "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.",
-    "winSetup": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScienceLab.2.0.exe",
-    "andApk": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScinceLab.2.0.apk",
-    "archive": [
-        {
-            "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
-            "title": "الإصدار 1.66 (نسخة مؤرشفة)"
-        }
-    ],
-    "updatedAt": "2026-12-06T17:42:07.513Z",
-    "sha256": {
-        "andApk": "e740f9a224efd116b15e63745da3a98625f2f669a8f2452ca85e8518a7eabb8e",
-        "winSetup": "8e71517553f8a327b967dcc8fd45e43a81cb885295aafd8255b849ed419fd7af"
+  "version": "2.0",
+  "curTitle": "الإصدار 2.0 (الأحدث - مستقر)",
+  "curDesc": "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.",
+  "winSetup": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScienceLab.2.0.exe",
+  "andApk": "https://github.com/hffhassan/Scince-Lab/releases/download/2.0/ScinceLab.2.0.apk",
+  "archive": [
+    {
+      "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
+      "title": "الإصدار 1.66 (نسخة مؤرشفة)"
     }
+  ],
+  "updatedAt": "2026-12-16T18:09:33.287Z",
+  "sha256": {
+    "andApk": "e740f9a224efd116b15e63745da3a98625f2f669a8f2452ca85e8518a7eabb8e",
+    "winSetup": "8e71517553f8a327b967dcc8fd45e43a81cb885295aafd8255b849ed419fd7af"
+  }
 }
