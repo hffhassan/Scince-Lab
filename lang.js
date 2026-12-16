@@ -337,7 +337,6 @@ const dict = {
   "، وبصمات SHA-256 أدناه.": ", and the SHA-256 hashes below.",
   "تُستضاف صفحات الموقع على Firebase، وتُستضاف ملفات التنزيل على MediaFire. قد تعالج هاتان الخدمتان بيانات الاتصال اللازمة لتقديم خدماتهما. راجع": "The site is hosted on Firebase, and downloads on MediaFire. These services may process connection data needed to provide their services. See",
   "سياسة خصوصية Firebase": "Firebase Privacy Policy",
-  "سياسة خصوصية MediaFire": "MediaFire Privacy Policy",
   "تُستضاف ملفات التنزيل على MediaFire، وتخضع الخدمة لشروطها وسياساتها الخاصة. راجع": "Downloads are hosted on MediaFire, which is subject to its own terms and policies. See",
   "شروط استخدام MediaFire": "MediaFire Terms of Service",
   "تحميل ScienceLab.ipa": "Download ScienceLab.ipa",
