@@ -32,7 +32,6 @@ const dict = {
   "استعادة الافتراضي": "Restore defaults",
   "تحميل ScienceLab": "Download ScienceLab",
   "ملاحظة: لا يتوفر رابط تنزيل لهذا الإصدار، لذا أُلغيت النسخة.": "Note: No download link is available for this release, so this version has been discontinued.",
-  "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab Download & Release Center",
   "الرئيسية": "Home",
   "التحميلات ▾": "Downloads ▾",
   "التحميلات": "Downloads",
@@ -312,7 +311,27 @@ const dict = {
   "وبيان خصوصية GitHub": "and GitHub Privacy Statement",
   "و": "and",
   "مُثبِّت ويندوز الرسمي": "Official Windows installer",
-  "Get-FileHash .\\اسم-الملف -Algorithm SHA256": "Get-FileHash .\\filename -Algorithm SHA256"
+  "Get-FileHash .\\اسم-الملف -Algorithm SHA256": "Get-FileHash .\\filename -Algorithm SHA256",
+  "تُنزل الملفات مباشرةً من أزرار صفحات الحزم. راجع": "Files download directly from the package buttons. See",
+  "قبل تشغيل أي ملف.": "before running any file.",
+  "نزّل ملف APK عبر زر التحميل أدناه، ثم اتبع": "Download the APK using the button below, then follow the",
+  "نزّل المثبّت عبر زر التحميل أدناه، ثم اتبع": "Download the installer using the button below, then follow the",
+  "تحقق من بصمة الملف في": "Check the file checksum on",
+  "صفحة الأمان والفحص": "Security and verification page",
+  "تجد روابط التنزيل في": "Find download links in",
+  "، وبصمات SHA-256 أدناه.": ", and the SHA-256 hashes below.",
+  "تُستضاف صفحات الموقع على Firebase، وتُستضاف ملفات التنزيل على MediaFire. قد تعالج هاتان الخدمتان بيانات الاتصال اللازمة لتقديم خدماتهما. راجع": "The site is hosted on Firebase, and downloads on MediaFire. These services may process connection data needed to provide their services. See",
+  "سياسة خصوصية Firebase": "Firebase Privacy Policy",
+  "سياسة خصوصية MediaFire": "MediaFire Privacy Policy",
+  "تُستضاف ملفات التنزيل على MediaFire، وتخضع الخدمة لشروطها وسياساتها الخاصة. راجع": "Downloads are hosted on MediaFire, which is subject to its own terms and policies. See",
+  "شروط استخدام MediaFire": "MediaFire Terms of Service",
+  "تطبيق iOS": "iOS App",
+  "تحميل ScienceLab.ipa": "Download ScienceLab.ipa",
+  "تطبيق iOS | 93 MB": "iOS App | 93 MB",
+  "حزمة IPA (93 MB).": "IPA package (93 MB).",
+  "تطبيق ScienceLab لأجهزة iPhone وiPad بصيغة IPA (الإصدار 2.0).": "ScienceLab for iPhone and iPad as an IPA file (version 2.0).",
+  "ملف IPA ليس من متجر التطبيقات، لذلك لا يُثبَّت بالضغط عليه مباشرة؛ يحتاج إلى توقيعه وتثبيته بأداة تثبيت جانبي مثل AltStore أو Sideloadly.": "The IPA file is not from the App Store, so it cannot be installed by simply tapping it; it must be signed and installed with a sideloading tool such as AltStore or Sideloadly.",
+  "يفتح زر التحميل صفحة الملف على MediaFire، ثم اضغط Download هناك.": "The download button opens the file page on MediaFire; press Download there.",
 };
 
 function getLangPreference() {
@@ -368,8 +387,9 @@ async function syncLiveReleases() {
       if (typeof href !== "string") return;
       try {
         const parsed = new URL(href);
-        if (parsed.protocol === "https:" && parsed.hostname === "github.com" &&
-            parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/")) {
+        const isGitHubRelease = parsed.hostname === "github.com" && parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/");
+        const isMediaFireDirect = /^download\d+\.mediafire\.com$/i.test(parsed.hostname);
+        if (parsed.protocol === "https:" && (isGitHubRelease || isMediaFireDirect)) {
           anchor.href = parsed.href;
         }
       } catch {}

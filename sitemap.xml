@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?> <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://scincelab.web.app/androidapk</loc></url>
+  <url><loc>https://scincelab.web.app/iosapp</loc></url>
   <url><loc>https://scincelab.web.app/archive</loc></url>
   <url><loc>https://scincelab.web.app/changelog</loc></url>
   <url><loc>https://scincelab.web.app/developer</loc></url>
@@ -8,7 +9,6 @@
   <url><loc>https://scincelab.web.app/</loc></url>
   <url><loc>https://scincelab.web.app/installandroid</loc></url>
   <url><loc>https://scincelab.web.app/installwindows</loc></url>
-  <url><loc>https://scincelab.web.app/portableguide</loc></url>
   <url><loc>https://scincelab.web.app/privacy</loc></url>
   <url><loc>https://scincelab.web.app/requirements</loc></url>
   <url><loc>https://scincelab.web.app/roadmap</loc></url>
@@ -17,7 +17,6 @@
   <url><loc>https://scincelab.web.app/troubleshooting</loc></url>
   <url><loc>https://scincelab.web.app/uninstallguide</loc></url>
   <url><loc>https://scincelab.web.app/versions</loc></url>
-  <url><loc>https://scincelab.web.app/windowsportable</loc></url>
   <url><loc>https://scincelab.web.app/windowssetup</loc></url>
 </urlset>
 

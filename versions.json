@@ -1,21 +1,19 @@
 {
-    "version":  "1.70",
-    "curTitle":  "الإصدار 1.70 (الأحدث - مستقر)",
-    "curDesc":  "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.",
-    "winSetup":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/Scince.Lab.1.70.exe",
-    "winPort":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.exe",
-    "andApk":  "https://github.com/hffhassan/Scince-Lab/releases/download/1.70/ScienceLab.1.70.apk",
-    "iosIpa":  "",
-    "archive":  [
-                    {
-                        "desc":  "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
-                        "title":  "الإصدار 1.66 (نسخة مؤرشفة)"
-                    }
-                ],
-    "updatedAt":  "2026-12-06T17:42:07.513Z",
-    "sha256":  {
-                   "winPort":  "63667eec0c08a2b6214919ae1a67be1def04dad20fd08d31b2b0045303e832db",
-                   "andApk":  "e740f9a224efd116b15e63745da3a98625f2f669a8f2452ca85e8518a7eabb8e",
-                   "winSetup":  "8e71517553f8a327b967dcc8fd45e43a81cb885295aafd8255b849ed419fd7af"
-               }
+    "version": "1.70",
+    "curTitle": "الإصدار 1.70 (الأحدث - مستقر)",
+    "curDesc": "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.",
+    "winSetup": "https://download851.mediafire.com/7z60j0fthm8g2lTHu5bzd6Cd5gKh2ItQ2Kara2n62e0QD4E-Np5fEd5KS5mJUFlSKWQFwlcgk7xynYVBF7__XD2Rmhz_R7OTmnkGWA5QI_gJzJpDnIVB2CUoeFZRYlCvg8ZAPdJSswBZc16OP_Wdr7lEVNqGpBFUvc16jchWWzpeT_qU/mnf21rdcvuxmdzn/Scince+Lab+1.70.exe",
+    "andApk": "https://download856.mediafire.com/vp4lasqit1xgNWwVBsJqFZeeu7FuNUs1vv2tYJn0aN1c5K8DldmnnNJh6XZ7gBrxEL2K4qU1e6gDOs7kZnOKRVhJmSr7zFWseLs9i49YBIPHM7lkqynFSdyMqu0pbIVcgwzzi5Os6QUSYGm0-VwOyd-fgthniuUI_j32CbOoc1uHAbdw/s2a49x5dq7pvhym/ScienceLab+1.70.apk",
+    "iosIpa": "",
+    "archive": [
+        {
+            "desc": "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.",
+            "title": "الإصدار 1.66 (نسخة مؤرشفة)"
+        }
+    ],
+    "updatedAt": "2026-12-06T17:42:07.513Z",
+    "sha256": {
+        "andApk": "e740f9a224efd116b15e63745da3a98625f2f669a8f2452ca85e8518a7eabb8e",
+        "winSetup": "8e71517553f8a327b967dcc8fd45e43a81cb885295aafd8255b849ed419fd7af"
+    }
 }

@@ -30,7 +30,6 @@ if (get('fxMotion') === '0') {
   .bn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   main{animation:fxin .6s ease-out}
   @keyframes fxin{from{opacity:0;transform:translateY(14px)}}
-  #fx-s{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;margin-inline-start:10px;padding:0;border-radius:50%;border:1px solid #ffd343;background:transparent;color:#ffd343;font-size:16px;cursor:pointer}.tb{align-items:center}#fx-s.fx-float{position:fixed;left:10px;top:10px;background:#1e2933;z-index:100}
   @keyframes fxglow{50%{box-shadow:0 0 18px 4px rgba(255,211,67,.8)}}
   .bo{z-index:0;background:linear-gradient(#3776ab,#3776ab) no-repeat right/0 100%;transition:background-size .3s,color .3s,transform .18s}
   .bo:hover{background-size:100% 100%;color:#fff}
@@ -98,7 +97,7 @@ if (get('fxMotion') === '0') {
     if (!el) return;
     const ready = on ? unlock() : Promise.resolve();
     const hit = SOUNDS.find(([q]) => el.matches(q));
-    if (el !== b && on) ready.then(() => (hit ? hit[1] : [[420,880,.12,0]]).forEach(([f, t, d, w]) => setTimeout(() => tone(f, t, d, .12), w)));
+    if (on) ready.then(() => (hit ? hit[1] : [[420,880,.12,0]]).forEach(([f, t, d, w]) => setTimeout(() => tone(f, t, d, .12), w)));
     if (!calm && get('fxSpark') !== '0' && el.matches('.by')) sparks(e.clientX, e.clientY);
     if (calm || get('fxRipple') === '0' || !el.matches('.by,.bb,.bo,.hb a,.m>li>a,.dd a')) return;
     const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2;
@@ -112,27 +111,6 @@ if (get('fxMotion') === '0') {
     const el = e.target.closest(HOT);
     if (el && get('fxHover') !== '0' && e.pointerType === 'mouse' && !el.contains(e.relatedTarget)) tone(1200, 1000, 0.04, 0.03);
   });
-
-  const b = document.createElement('button');
-  b.id = 'fx-s';
-  b.type = 'button';
-  b.className = 'fx-sound-toggle';
-  const show = () => {
-    b.textContent = on ? '🔊' : '🔇';
-    const english = get('sl_lang') === 'en';
-    b.setAttribute('aria-label', on ? (english ? 'Mute sounds' : 'كتم الصوت') : (english ? 'Turn sounds on' : 'تشغيل الصوت'));
-    b.setAttribute('aria-pressed', String(on));
-    b.title = b.getAttribute('aria-label');
-  };
-  b.onclick = () => {
-    on = !on; show();
-    try { localStorage.setItem('fxSound', on ? '1' : '0'); } catch {}
-    if (on) unlock().then(() => tone(600, 900, 0.1, 0.1));
-  };
-  show();
-  const toolbar = document.querySelector('.tb');
-  if (toolbar) toolbar.appendChild(b);
-  
 
   // Science symbols drifting behind the page banner: chemistry, physics, biology and maths
   // (levels of the 1st-3rd intermediate grades). Each one is drawn live on the canvas and keeps moving.
