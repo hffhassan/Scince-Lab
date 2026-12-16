@@ -5,7 +5,8 @@
         "ignore": [
             "firebase.json",
             "**/.*",
-            "**/node_modules/**",        ],
+            "**/node_modules/**"
+        ],
         "headers": [
             {
                 "source": "**",
@@ -21,11 +22,6 @@
             {
                 "source": "/index.html",
                 "destination": "/",
-                "type": 301
-            },
-            {
-                "source": "/iosapp.html",
-                "destination": "/iosapp",
                 "type": 301
             },
             {
