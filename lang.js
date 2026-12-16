@@ -1,4 +1,6 @@
 const dict = {
+  "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.": "The latest version of ScienceLab for Windows and Android.",
+  "الإصدار 2.0 (الأحدث - مستقر)": "Version 2.0 (Latest - Stable)",
   "الإعدادات الافتراضية": "Default Settings",
   "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
   "تحكم في الأصوات والأشكال واللغة": "Control sounds, appearance and language",
