@@ -1,4 +1,5 @@
 const dict = {
+  "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها.": "The website pages are hosted on Firebase. This service may process connection data necessary to provide its services.",
   "للحصول على": "to get the",
   "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.": "The latest version of ScienceLab for Windows and Android.",
   "الإعدادات الافتراضية": "Default Settings",
