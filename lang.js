@@ -347,6 +347,23 @@ const dict = {
   "يفتح زر التحميل صفحة الملف على MediaFire، ثم اضغط Download هناك.": "The download button opens the file page on MediaFire; press Download there.",
 };
 
+// Reverse translations for English page content that must also appear in Arabic.
+const reverseDict = Object.fromEntries(Object.entries(dict).map(([ar, en]) => [en, ar]));
+Object.assign(reverseDict, {
+  "Find download links in": "تجد روابط التنزيل في",
+  "the Download center": "مركز التحميل",
+  "Download center": "مركز التحميل",
+  ", and the SHA-256 hashes below.": "، وبصمات SHA-256 أدناه.",
+  "Version 1.70 SHA-256 checksums": "بصمات SHA-256 للإصدار 1.70",
+  "To compare a checksum after downloading, calculate the file's SHA-256 and compare it with the matching value above. On Windows, use the command": "لمقارنة البصمة بعد التنزيل، احسب SHA-256 للملف وقارنه بالقيمة المطابقة أعلاه. في Windows يمكن استخدام الأمر",
+  "in PowerShell. Every character must match.": "في PowerShell. يجب أن تتطابق كل الأحرف.",
+  "A matching checksum confirms that the file matches the published value, but does not by itself prove the file is safe or that the checksum source is trustworthy. This page currently provides no digital signature or independent scan reports. If a security warning appears, do not bypass it before verifying the source; if you cannot verify it, do not run the file.": "تطابق البصمة يؤكد أن الملف يطابق القيمة المنشورة، لكنه لا يثبت وحده أن الملف آمن أو أن مصدر البصمة موثوق. لا تعرض الصفحة حاليًا توقيعًا رقميًا أو تقارير فحص مستقلة. إذا ظهر تحذير أمني، لا تتجاوزه قبل التحقق من المصدر؛ وإذا تعذّر التحقق، لا تشغّل الملف.",
+  "Version 1.70": "الإصدار 1.70",
+  "The previous stable release for Windows and Android, including the mathematics section for intermediate grades.": "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.",
+  "This version is retained for users who need release 1.70.": "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 1.70.",
+  "The Version 2.0 description states that it supports offline use.": "يذكر وصف الإصدار 2.0 أنه يدعم العمل دون اتصال."
+});
+
 function getLangPreference() {
   try {
     const saved = localStorage.getItem('sl_lang');
@@ -363,7 +380,22 @@ function toggleLang() {
 }
 
 function applyLang() {
-  if (getLangPreference() !== 'en') {
+  const isEnglish = getLangPreference() === 'en';
+  if (!isEnglish) {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    Object.keys(reverseDict).sort((a,b)=>b.length-a.length).forEach(k => {
+      if (document.title.includes(k)) document.title = document.title.replace(k, reverseDict[k]);
+    });
+    const reverseWalk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let reverseNode;
+    while ((reverseNode = reverseWalk.nextNode())) {
+      for (const k of Object.keys(reverseDict).sort((a,b)=>b.length-a.length)) {
+        if (k.length > 1 && reverseNode.nodeValue.includes(k)) {
+          reverseNode.nodeValue = reverseNode.nodeValue.replaceAll(k, reverseDict[k]);
+        }
+      }
+    }
     document.documentElement.classList.remove('sl-lang-pending');
     return;
   }
@@ -414,7 +446,7 @@ async function syncLiveReleases() {
         el.textContent = hash.toLowerCase();
       }
     });    const isEnglish = localStorage.getItem("sl_lang") === "en";
-    const text = value => isEnglish ? (dict[value] || value) : value;
+    const text = value => isEnglish ? (dict[value] || value) : (reverseDict[value] || value);
     const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
     const main = document.querySelector("main");
     if (!main) return;
