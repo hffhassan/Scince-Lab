@@ -105,7 +105,7 @@ const dict = {
   "النسخ المنشورة": "Published Versions",
   "الإصدار 2.0 (مستقر)": "Version 2.0 (Stable)",
   "إضافة مختبر الرياضيات لصفوف المرحلة المتوسطة.": "Added Mathematics Lab for intermediate school grades.",
-  "يشمل نسخ Windows (المُثبِّت والنسخة المحمولة) وتطبيق Android مع أحدث التحسينات.": "Includes Windows (Installer & Portable) and Android app with the latest improvements.",
+  "يشمل نسخ Windows (المُثبِّت والنسخة المحمولة) وتطبيق Android مع أحدث التحسينات، ويدعم العمل دون اتصال بالإنترنت.": "Includes Windows (Installer & Portable) and the Android app with the latest improvements, and supports offline use.",
   "الانتقال إلى صفحة تحميل الإصدار 2.0": "Go to Version 2.0 Download Page",
   "يشمل نسخ Windows و Android.": "Includes Windows Installer, Portable EXE, and Android APK.",
   "تحميل الإصدارات السابقة": "Download Previous Releases",
