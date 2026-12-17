@@ -128,7 +128,7 @@ const dict = {
   "قد تحتاج إلى السماح بالتثبيت من هذا المصدر على Android عند تثبيت ملف APK.": "You may need to allow installation from this source on Android when installing the APK.",
   "تنزيل نسخة Android (APK)": "Download Android version (APK)",
   "تنزيل نسخة Windows (EXE)": "Download Windows version (EXE)",
-  "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 2.0.": "This version is retained for users who need release 2.0.",
+  "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 1.70.": "This version is retained for users who need release 1.70.",
   "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.": "The previous stable release for Windows and Android, including the mathematics section for intermediate grades.",
   "الإصدار 2.0": "Version 2.0",
   "الإصدار 2.0": "Version 2.0",
