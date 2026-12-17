@@ -1,7 +1,4 @@
 const dict = {
-  "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها.": "The website pages are hosted on Firebase. This service may process connection data necessary to provide its services.",
-  "للحصول على": "to get the",
-  "أحدث إصدار من ScienceLab لأنظمة Windows وAndroid.": "The latest version of ScienceLab for Windows and Android.",
   "الإعدادات الافتراضية": "Default Settings",
   "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
   "تحكم في الأصوات والأشكال واللغة": "Control sounds, appearance and language",
@@ -75,9 +72,9 @@ const dict = {
   "حمّل أحدث إصدار مستقر من": "Download the latest stable release of",
   "مختبر دريد التفاعلي": "Duraid Interactive Lab",
   "لويندوز أو أندرويد.": "for Windows or Android.",
-  "تحميل ScienceLab 2.0": "Download ScienceLab 2.0",
+  "تحميل ScienceLab 1.70": "Download ScienceLab 1.70",
   "دليل التثبيت": "Installation Guide",
-  "التحميل المباشر (v2.0)": "Direct Downloads (v2.0)",
+  "التحميل المباشر (v1.70)": "Direct Downloads (v1.70)",
   "مُثبِّت ويندوز (Scince Lab.exe)": "Windows Setup (Scince Lab.exe)",
   "النسخة المحمولة (Portable)": "Portable Version",
   "تطبيق الأندرويد (APK)": "Android App (APK)",
@@ -103,40 +100,28 @@ const dict = {
   "حفظ": "Save",
   "أرشيف جميع الإصدارات": "All Releases Archive",
   "النسخ المنشورة": "Published Versions",
-  "الإصدار 2.0 (مستقر)": "Version 2.0 (Stable)",
+  "الإصدار 1.70 (مستقر)": "Version 1.70 (Stable)",
+  "الإصدار 1.70 (الأحدث - مستقر)": "Version 1.70 (Latest - Stable)",
   "إضافة مختبر الرياضيات لصفوف المرحلة المتوسطة.": "Added Mathematics Lab for intermediate school grades.",
-  "يشمل نسخ Windows (المُثبِّت والنسخة المحمولة) وتطبيق Android مع أحدث التحسينات، ويدعم العمل دون اتصال بالإنترنت.": "Includes Windows (Installer & Portable) and the Android app with the latest improvements, and supports offline use.",
-  "الانتقال إلى صفحة تحميل الإصدار 2.0": "Go to Version 2.0 Download Page",
+  "يشمل نسخ Windows (المُثبِّت والنسخة المحمولة) وتطبيق Android مع أحدث التحسينات.": "Includes Windows (Installer & Portable) and Android app with the latest improvements.",
+  "الانتقال إلى صفحة تحميل الإصدار 1.70": "Go to Version 1.70 Download Page",
   "يشمل نسخ Windows و Android.": "Includes Windows Installer, Portable EXE, and Android APK.",
   "تحميل الإصدارات السابقة": "Download Previous Releases",
   "أرشيف النسخ الأقدم من برنامج مختبر دريد التفاعلي (ScienceLab)": "Archive of older releases of Duraid Interactive Lab (ScienceLab)",
   "النسخ المؤرشفة الأقدم من برنامج مختبر دريد التفاعلي": "Older archived versions of Duraid Interactive Lab",
   "الإصدار 1.66": "Version 1.66",
+  "الإصدار 1.66 (نسخة مؤرشفة)": "Version 1.66 (Archived Release)",
   "الإصدار الأولي المستقر لأنظمة Windows و Android (قبل إضافة مختبر الرياضيات).": "Initial stable release for Windows and Android (prior to adding the Mathematics Lab).",
   "الإصدار الأولي المستقر لأنظمة Windows و Android قبل إضافة مختبر الرياضيات.": "Initial stable release for Windows and Android before adding the Mathematics Lab.",
   "مُثبِّت ويندوز (v1.66)": "Windows Installer (v1.66)",
   "النسخة المحمولة (v1.66)": "Portable Version (v1.66)",
   "تطبيق الأندرويد (v1.66)": "Android App (v1.66)",
   "ملاحظة: للحصول على مختبر الرياضيات وأحدث التحسينات، انتقل إلى": "Note: To get the Mathematics Lab and latest improvements, go to",
-  "صفحة تحميل الإصدار الحالي (v2.0)": "Current Release (v2.0) Download Page",
-  "ملاحظة: يُنصح بتحميل أحدث إصدار (v2.0) للحصول على كافة المميزات والتحسينات.": "Note: It is recommended to download the latest version (v2.0) for all features and improvements.",
+  "صفحة تحميل الإصدار الحالي (v1.70)": "Current Release (v1.70) Download Page",
+  "ملاحظة: يُنصح بتحميل أحدث إصدار (v1.70) للحصول على كافة المميزات والتحسينات.": "Note: It is recommended to download the latest version (v1.70) for all features and improvements.",
   "سجل التغييرات والتحديثات": "Release Changelog",
-  "النسخ السابقة من برنامج مختبر دريد التفاعلي — ScienceLab": "Previous releases of Duraid Interactive Lab — ScienceLab",
-  "الإصدارات السابقة من ScienceLab وروابط تنزيلها الرسمية.": "Previous ScienceLab releases and their official download links.",
-  "لا تتوفر روابط تنزيل لهذا الإصدار حاليًا. يمكنك الانتقال إلى": "Download links for this release are currently unavailable. You can visit the",
-  "الإصدار الأولي المستقر لأنظمة Windows وAndroid قبل إضافة مختبر الرياضيات.": "The initial stable release for Windows and Android, before the Mathematics Lab was added.",
-  "قد تحتاج إلى السماح بالتثبيت من هذا المصدر على Android عند تثبيت ملف APK.": "You may need to allow installation from this source on Android when installing the APK.",
-  "تنزيل نسخة Android (APK)": "Download Android version (APK)",
-  "تنزيل نسخة Windows (EXE)": "Download Windows version (EXE)",
-  "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 1.70.": "This version is retained for users who need release 1.70.",
-  "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.": "The previous stable release for Windows and Android, including the mathematics section for intermediate grades.",
-  "الإصدار 2.0": "Version 2.0",
-  "الإصدار 2.0": "Version 2.0",
-  "تاريخ النشر: 30 نوفمبر 2026.": "Release date: November 30, 2026.",
-  "إصلاح بعض المشاكل وتحسين استقرار البرنامج.": "Fixed some issues and improved application stability.",
-  "إضافة نسخة iOS لاحقًا.": "An iOS version was added later.",
   "التحسينات البرمجية": "Software Improvements",
-  "• إطلاق النسخة الرسمية 2.0.": "• Official stable release v2.0.",
+  "• إطلاق النسخة الرسمية 1.70.": "• Official stable release v1.70.",
   "• دعم العمل الكامل بدون إنترنت.": "• Full offline support without internet connection.",
   "خطة التطوير القادمة": "Development Roadmap",
   "الإصدارات المقبلة": "Upcoming Releases",
@@ -181,7 +166,6 @@ const dict = {
 ,
   "الصفحة غير موجودة": "Page not found",
   "قد يكون الرابط قديمًا أو كُتب بطريقة غير صحيحة.": "The link may be outdated or mistyped.",
- "للحصول على": "to get the",
   "العودة إلى الرئيسية": "Back to home",
   "مركز التحميل": "Download center",
   "تطبيق ScienceLab لأجهزة Android. الحد الأدنى المعلن للتشغيل هو Android 7.0 أو أحدث.": "ScienceLab for Android. The stated minimum requirement is Android 7.0 or later.",
@@ -203,7 +187,7 @@ const dict = {
   "هل البرنامج مجاني؟": "Is the program free?",
   "نعم، تتيح صفحات المشروع تنزيل النسخ الرسمية مجانًا.": "Yes. The project pages offer the official releases for free.",
   "هل يعمل دون إنترنت؟": "Does it work offline?",
-  "يذكر وصف الإصدار 2.0 أنه يدعم العمل دون اتصال.": "The version 2.0 description says it supports offline use.",
+  "يذكر وصف الإصدار 1.70 أنه يدعم العمل دون اتصال.": "The version 1.70 description says it supports offline use.",
   "من أين أنزّل الملفات؟": "Where can I download the files?",
   "ما الحد الأدنى للنظام؟": "What is the minimum system requirement?",
   "المتطلبات المعلنة هي Windows 7 أو أحدث وAndroid 7.0 أو أحدث؛": "The stated requirements are Windows 7 or later and Android 7.0 or later;",
@@ -259,7 +243,7 @@ const dict = {
   "من مجلد التثبيت شغّل أداة الإزالة": "From the installation folder, run the uninstaller",
   "أو أزل التطبيق من إعدادات التطبيقات في Windows. لا تحذف مجلدًا قبل نسخ ملفاتك المهمة.": "or remove the app from Windows app settings. Back up important files before deleting folders.",
   "افتح إعدادات الجهاز، ثم التطبيقات، واختر ScienceLab واضغط إلغاء التثبيت. قد تختلف أسماء القوائم حسب الجهاز.": "Open your device settings, go to Apps, choose ScienceLab, and tap Uninstall. Menu names may vary by device.",
-  "الإصدار 2.0 (مستقر)": "Version 2.0 (Stable)",
+  "الإصدار 1.70 (مستقر)": "Version 1.70 (Stable)",
   "يتضمن قسم الرياضيات لصفوف المرحلة المتوسطة، وحزم Windows وAndroid.": "Includes the mathematics section for intermediate grades, with Windows and Android packages.",
   "عرض روابط التنزيل الرسمية": "View official download links",
   "النسخة المحمولة لويندوز (190 MB)، وتعمل دون تشغيل المثبّت.": "Windows portable version (190 MB), runs without the installer.",
@@ -272,7 +256,7 @@ const dict = {
   "يتضمن الإصدار قسم الرياضيات لصفوف المرحلة المتوسطة.": "Includes the mathematics section for intermediate grades.",
   "يُحفظ التغيير محليًا، ثم اضغط «تطبيق الإعدادات» لتفعيله. بعض الخيارات لا تُطبّق إلا بعد إعادة تحميل الصفحة.": "Changes are saved locally. Select Apply settings to activate them. Some options require a page reload.",
   "بصمة SHA-256:": "SHA-256 checksum:",
-  "بصمات SHA-256 للإصدار 2.0": "Version 2.0 SHA-256 checksums",
+  "بصمات SHA-256 للإصدار 1.70": "Version 1.70 SHA-256 checksums",
   "نسخة Windows المحمولة": "Windows portable version",
   "مثبّت Windows": "Windows installer",
   "لمقارنة البصمة بعد التنزيل، احسب SHA-256 للملف وقارنه بالقيمة المطابقة أعلاه. في Windows يمكن استخدام الأمر": "To compare a checksum after downloading, calculate the file's SHA-256 and compare it with the matching value above. On Windows, use the command",
@@ -338,31 +322,17 @@ const dict = {
   "، وبصمات SHA-256 أدناه.": ", and the SHA-256 hashes below.",
   "تُستضاف صفحات الموقع على Firebase، وتُستضاف ملفات التنزيل على MediaFire. قد تعالج هاتان الخدمتان بيانات الاتصال اللازمة لتقديم خدماتهما. راجع": "The site is hosted on Firebase, and downloads on MediaFire. These services may process connection data needed to provide their services. See",
   "سياسة خصوصية Firebase": "Firebase Privacy Policy",
+  "سياسة خصوصية MediaFire": "MediaFire Privacy Policy",
   "تُستضاف ملفات التنزيل على MediaFire، وتخضع الخدمة لشروطها وسياساتها الخاصة. راجع": "Downloads are hosted on MediaFire, which is subject to its own terms and policies. See",
   "شروط استخدام MediaFire": "MediaFire Terms of Service",
+  "تطبيق iOS": "iOS App",
   "تحميل ScienceLab.ipa": "Download ScienceLab.ipa",
+  "تطبيق iOS | 93 MB": "iOS App | 93 MB",
   "حزمة IPA (93 MB).": "IPA package (93 MB).",
   "تطبيق ScienceLab لأجهزة iPhone وiPad بصيغة IPA (الإصدار 2.0).": "ScienceLab for iPhone and iPad as an IPA file (version 2.0).",
   "ملف IPA ليس من متجر التطبيقات، لذلك لا يُثبَّت بالضغط عليه مباشرة؛ يحتاج إلى توقيعه وتثبيته بأداة تثبيت جانبي مثل AltStore أو Sideloadly.": "The IPA file is not from the App Store, so it cannot be installed by simply tapping it; it must be signed and installed with a sideloading tool such as AltStore or Sideloadly.",
   "يفتح زر التحميل صفحة الملف على MediaFire، ثم اضغط Download هناك.": "The download button opens the file page on MediaFire; press Download there.",
 };
-
-// Reverse translations for English page content that must also appear in Arabic.
-const reverseDict = Object.fromEntries(Object.entries(dict).map(([ar, en]) => [en, ar]));
-Object.assign(reverseDict, {
-  "Find download links in": "تجد روابط التنزيل في",
-  "the Download center": "مركز التحميل",
-  "Download center": "مركز التحميل",
-  ", and the SHA-256 hashes below.": "، وبصمات SHA-256 أدناه.",
-  "Version 1.70 SHA-256 checksums": "بصمات SHA-256 للإصدار 1.70",
-  "To compare a checksum after downloading, calculate the file's SHA-256 and compare it with the matching value above. On Windows, use the command": "لمقارنة البصمة بعد التنزيل، احسب SHA-256 للملف وقارنه بالقيمة المطابقة أعلاه. في Windows يمكن استخدام الأمر",
-  "in PowerShell. Every character must match.": "في PowerShell. يجب أن تتطابق كل الأحرف.",
-  "A matching checksum confirms that the file matches the published value, but does not by itself prove the file is safe or that the checksum source is trustworthy. This page currently provides no digital signature or independent scan reports. If a security warning appears, do not bypass it before verifying the source; if you cannot verify it, do not run the file.": "تطابق البصمة يؤكد أن الملف يطابق القيمة المنشورة، لكنه لا يثبت وحده أن الملف آمن أو أن مصدر البصمة موثوق. لا تعرض الصفحة حاليًا توقيعًا رقميًا أو تقارير فحص مستقلة. إذا ظهر تحذير أمني، لا تتجاوزه قبل التحقق من المصدر؛ وإذا تعذّر التحقق، لا تشغّل الملف.",
-  "Version 1.70": "الإصدار 1.70",
-  "The previous stable release for Windows and Android, including the mathematics section for intermediate grades.": "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.",
-  "This version is retained for users who need release 1.70.": "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 1.70.",
-  "The Version 2.0 description states that it supports offline use.": "يذكر وصف الإصدار 2.0 أنه يدعم العمل دون اتصال."
-});
 
 function getLangPreference() {
   try {
@@ -379,23 +349,23 @@ function toggleLang() {
   location.reload();
 }
 
+
+// ---- version-proof lookup: "الإصدار 1.70" and "الإصدار 2.0" both match the same dictionary entry ----
+const SL_VER = /\d+\.\d+/g, SL_DIA = /[\u064B-\u0652\u0670\u0640]/g, SL_AR = /[\u0600-\u06FF]/;
+const slNorm = t => t.replace(/\s+/g, ' ').replace(SL_DIA, '').trim();
+const slIndex = {};
+for (const [k, v] of Object.entries(dict)) {
+  if ((k.match(SL_VER) || []).length === (v.match(SL_VER) || []).length) slIndex[slNorm(k).replace(SL_VER, '{v}')] = v.replace(SL_VER, '{v}');
+}
+function slSmart(raw) {
+  const t = slIndex[slNorm(raw).replace(SL_VER, '{v}')];
+  if (t == null) return null;
+  const nums = raw.match(SL_VER) || []; let i = 0;
+  return t.replace(/\{v\}/g, () => nums[i++] ?? '');
+}
+
 function applyLang() {
-  const isEnglish = getLangPreference() === 'en';
-  if (!isEnglish) {
-    document.documentElement.lang = 'ar';
-    document.documentElement.dir = 'rtl';
-    Object.keys(reverseDict).sort((a,b)=>b.length-a.length).forEach(k => {
-      if (document.title.includes(k)) document.title = document.title.replace(k, reverseDict[k]);
-    });
-    const reverseWalk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    let reverseNode;
-    while ((reverseNode = reverseWalk.nextNode())) {
-      for (const k of Object.keys(reverseDict).sort((a,b)=>b.length-a.length)) {
-        if (k.length > 1 && reverseNode.nodeValue.includes(k)) {
-          reverseNode.nodeValue = reverseNode.nodeValue.replaceAll(k, reverseDict[k]);
-        }
-      }
-    }
+  if (getLangPreference() !== 'en') {
     document.documentElement.classList.remove('sl-lang-pending');
     return;
   }
@@ -405,9 +375,9 @@ function applyLang() {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
   let node;
   while ((node = walk.nextNode())) {
-    const raw = node.nodeValue.trim();
+    const raw = node.nodeValue.trim(); if (raw && SL_AR.test(raw)) { const sm = slSmart(raw); if (sm != null) { node.nodeValue = node.nodeValue.replace(raw, () => sm); continue; } }
     if (raw && dict[raw]) node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
-    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (k.length > 1 && node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } if (false) {
+    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (k.length > 1 && node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } node.nodeValue = node.nodeValue.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?'); if (false) {
       node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
     }
   }
@@ -446,7 +416,7 @@ async function syncLiveReleases() {
         el.textContent = hash.toLowerCase();
       }
     });    const isEnglish = localStorage.getItem("sl_lang") === "en";
-    const text = value => isEnglish ? (dict[value] || value) : (reverseDict[value] || value);
+    const text = (value, en) => isEnglish ? (en || slSmart(value) || dict[value] || value) : value;
     const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
     const main = document.querySelector("main");
     if (!main) return;
@@ -455,14 +425,32 @@ async function syncLiveReleases() {
       const box = document.createElement("div");
       box.className = "box";
       const heading = document.createElement("h3");
-      heading.textContent = text(data.curTitle || ("الإصدار " + data.version));
+      heading.textContent = text(data.curTitle || ("الإصدار " + data.version), data.curTitleEn);
       const description = document.createElement("p");
-      description.textContent = text(data.curDesc || "");
+      description.textContent = text(data.curDesc || "", data.curDescEn);
       const link = document.createElement("a");
       link.href = "/downloads";
       link.textContent = text("مركز التحميل");
       box.append(heading, description, link);
       main.append(box);
+    } else if (path === "/archive" && Array.isArray(data.archive)) {
+      main.replaceChildren();
+      for (const item of data.archive) {
+        const box = document.createElement("div");
+        box.className = "box";
+        const heading = document.createElement("h3");
+        heading.textContent = text(item.title || "", item.titleEn);
+        const description = document.createElement("p");
+        description.textContent = text(item.desc || "", item.descEn);
+        const note = document.createElement("p");
+        note.textContent = text("لا يتوفر رابط تنزيل لهذا الإصدار حاليًا.");
+        box.append(heading, description, note);
+        main.append(box);
+      }
+      const archiveLink = document.createElement("a");
+      archiveLink.href = "/downloads";
+      archiveLink.textContent = text("مركز التحميل");
+      main.append(archiveLink);
     }
   } catch (error) {
     console.warn("Could not load release metadata.", error);
