@@ -123,3 +123,9 @@ footer{background:#172b42;border-top-color:#ffd343}
 @media(max-width:900px){.nw{align-items:center}.m{gap:5px}.m>li>a{padding:12px 15px}.m>li{overflow:visible}}
 @media(max-width:600px){main{margin-block:18px}.bn{padding-block:24px}.hero{padding:18px}.site-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c,.box,.by,.bb,.bo{transition:none}}
+
+/* Allow users to select and copy text throughout every site page. */
+html, body, body * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
