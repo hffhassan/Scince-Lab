@@ -16,5 +16,13 @@ if(menu&&!menu.querySelector('a[href="/science-library"]')){
   const settings=menu.querySelector('a[href="/settings"]')?.parentElement;
   if(settings) menu.insertBefore(item,settings); else menu.appendChild(item);
 }
+// Pages with a compact/standalone header still expose the Science Library.
+const notFoundHeader=document.querySelector(".nf-head .nf-head-inner");
+if(notFoundHeader&&!notFoundHeader.querySelector('a[href="/science-library"]')){
+  const link=document.createElement("a");link.href="/science-library";
+  link.className="bb";
+  link.innerHTML='<span class="lang-ar">المكتبة العلمية</span><span class="lang-en">Science Library</span>';
+  notFoundHeader.appendChild(link);
+}
 const style=document.createElement("style");style.textContent=`.site-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:start;padding:12px 0 24px}.site-map section{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}.site-map h3{font-size:1rem;margin:0 0 5px;color:inherit}.site-map a{color:inherit;text-decoration:none;opacity:.82;transition:opacity .2s,transform .2s}.site-map a:hover{opacity:1;transform:translateX(3px);text-decoration:underline}.site-map-copy{border-top:1px solid currentColor;padding-top:18px;text-align:center;opacity:.8;font-size:.9rem}@media(max-width:520px){.site-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.site-map h3{font-size:.92rem}.site-map a{font-size:.88rem}}`;document.head.appendChild(style);
 })();
