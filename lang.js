@@ -332,6 +332,10 @@ const dict = {
   "تطبيق ScienceLab لأجهزة iPhone وiPad بصيغة IPA (الإصدار 2.0).": "ScienceLab for iPhone and iPad as an IPA file (version 2.0).",
   "ملف IPA ليس من متجر التطبيقات، لذلك لا يُثبَّت بالضغط عليه مباشرة؛ يحتاج إلى توقيعه وتثبيته بأداة تثبيت جانبي مثل AltStore أو Sideloadly.": "The IPA file is not from the App Store, so it cannot be installed by simply tapping it; it must be signed and installed with a sideloading tool such as AltStore or Sideloadly.",
   "يفتح زر التحميل صفحة الملف على MediaFire، ثم اضغط Download هناك.": "The download button opens the file page on MediaFire; press Download there.",
+  "المكتبة العلمية": "Science Library",
+  "بوابتك إلى المعرفة العلمية": "Your gateway to scientific knowledge",
+  "تصفّح مرجعًا تعليميًا مبسّطًا في الكيمياء والفيزياء والأحياء والرياضيات، مع مفاهيم أساسية ومصطلحات ووحدات علمية.": "Explore an accessible reference to chemistry, physics, biology, and mathematics, with core concepts, terminology, and scientific units.",
+  "استكشف المكتبة العلمية": "Explore the science library",
 };
 
 function getLangPreference() {

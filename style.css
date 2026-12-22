@@ -66,3 +66,32 @@ main,.box,.c,.hero p,.fi{overflow-wrap:anywhere}
 
 main ul,main ol{margin-block:12px;padding-inline-start:1.5rem}
 
+
+
+/* ScienceLab knowledge pages and accessible interface refinements */
+.knowledge-promo{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center;margin-top:24px;padding:26px;background:linear-gradient(135deg,#eef6fc,#fff);border:1px solid #cbddea;border-radius:14px;box-shadow:0 10px 28px rgba(30,58,95,.06)}
+.knowledge-promo h2{color:#1e3a5f;margin:7px 0 10px;font-size:clamp(1.25rem,3vw,1.8rem)}
+.knowledge-promo p{color:#475569;line-height:1.9;margin-bottom:12px}
+.eyebrow{display:inline-block;color:#24618e;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.knowledge-promo-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.knowledge-promo-topics span{padding:14px 10px;text-align:center;background:#fff;border:1px solid #d8e5ef;border-radius:9px;color:#244b6b;font-weight:700}
+.science-intro{background:linear-gradient(135deg,#1e3a5f,#3776ab);color:#fff;border-radius:14px;padding:clamp(20px,4vw,34px);margin-bottom:22px}
+.science-intro h2{font-size:clamp(1.35rem,3vw,2rem);margin-bottom:8px}
+.science-intro p{line-height:1.9;color:#eaf3fb;max-width:850px}
+.science-toc{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 24px}
+.science-toc a{display:inline-block;padding:9px 13px;border:1px solid #cbddea;border-radius:999px;background:#fff;color:#24577f;text-decoration:none;font-weight:700}
+.science-toc a:hover,.science-toc a:focus-visible{background:#eaf4fb;border-color:#3776ab}
+.science-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin:16px 0 24px}
+.science-card{background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:20px;box-shadow:0 5px 18px rgba(30,58,95,.045);line-height:1.9}
+.science-card h3{color:#24577f;margin-bottom:8px;font-size:1.12rem}
+.science-card h4{color:#334e68;margin:12px 0 4px}
+.science-card p{color:#475569}
+.science-card ul{padding-inline-start:1.25rem;margin:8px 0}
+.science-note{border-inline-start:4px solid #e2ad24;background:#fff9e8;padding:14px 16px;border-radius:8px;color:#604b18;line-height:1.85;margin:18px 0}
+.science-term{display:inline-block;background:#eaf4fb;color:#24577f;padding:1px 7px;border-radius:5px;font-weight:700}
+html[lang="en"] .lang-ar{display:none!important}
+html[lang="ar"] .lang-en{display:none!important}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #e2ad24;outline-offset:3px}
+@media(max-width:700px){.knowledge-promo{grid-template-columns:1fr;padding:18px}.science-card{padding:16px}.science-toc a{flex:1 1 auto;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{header,.tb,footer,.science-toc,.by,.bb,.bo{display:none!important}body{background:#fff;color:#000}main{max-width:none;margin:0;padding:0}.science-card,.science-intro{break-inside:avoid;box-shadow:none;border:1px solid #aaa}.science-intro{background:#fff;color:#000}.science-intro p{color:#222}}
