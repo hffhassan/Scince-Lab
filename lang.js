@@ -691,6 +691,20 @@ Object.assign(dict, {
   "المركز الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab download center"
 });
 
+
+Object.assign(dict, {
+  "الإصدار 1.70": "Version 1.70",
+  "العدد الذري:": "Atomic number:",
+  "العدد الكتلي:": "Mass number:",
+  "العنصر:": "Element:",
+  "المركّب:": "Compound:",
+  "الثانية (s): الزمن.": "second (s): time.",
+  "الأمبير (A): شدة التيار الكهربائي.": "ampere (A): electric current.",
+  "الكلفن (K): درجة الحرارة الديناميكية الحرارية.": "kelvin (K): thermodynamic temperature.",
+  "الكانديلا (cd): شدة الإضاءة.": "candela (cd): luminous intensity.",
+  "تنبيه تعليمي:": "Learning note:"
+});
+
 function getLangPreference() {
   try {
     const saved = localStorage.getItem('sl_lang');
