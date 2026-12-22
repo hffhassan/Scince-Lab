@@ -812,7 +812,6 @@ async function syncLiveReleases() {
         const parsed = new URL(href);
         const isGitHubRelease = parsed.hostname === "github.com" && parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/");
         if (parsed.protocol === "https:" && isGitHubRelease) anchor.href = parsed.href;
-      }
       } catch {}
     });
     const checksums = data.sha256 || {};
@@ -863,3 +862,41 @@ async function syncLiveReleases() {
   }
 }
 document.addEventListener("DOMContentLoaded", syncLiveReleases);
+
+
+// Global site fixes: keep the Science Library reachable from every standard page.
+function ensureScienceLibraryNavigation() {
+  document.querySelectorAll("ul.m").forEach(menu => {
+    if (menu.querySelector('a[href="/science-library"]')) return;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "/science-library";
+    const ar = document.createElement("span");
+    ar.className = "lang-ar";
+    ar.textContent = "المكتبة العلمية";
+    const en = document.createElement("span");
+    en.className = "lang-en";
+    en.textContent = "Science Library";
+    link.append(ar, en);
+    item.append(link);
+    menu.append(item);
+  });
+}
+function installSiteWideSelectionLock() {
+  if (document.getElementById("sl-selection-lock")) return;
+  const style = document.createElement("style");
+  style.id = "sl-selection-lock";
+  style.textContent = "html,body,body *{-webkit-user-select:none!important;user-select:none!important}";
+  document.head.append(style);
+}
+function finishGlobalLanguageUI() {
+  ensureScienceLibraryNavigation();
+  installSiteWideSelectionLock();
+  syncLanguageToggle();
+  if (getLangPreference() === "en") slTranslateNode(document.body);
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", finishGlobalLanguageUI, { once: true });
+} else {
+  finishGlobalLanguageUI();
+}
