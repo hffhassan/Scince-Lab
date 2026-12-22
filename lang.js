@@ -368,7 +368,17 @@ function slSmart(raw) {
   return t.replace(/\{v\}/g, () => nums[i++] ?? '');
 }
 
+function syncLanguageToggle() {
+  const lang = getLangPreference();
+  document.querySelectorAll('button[onclick*="toggleLang"]').forEach(button => {
+    button.textContent = lang === 'en' ? 'العربية' : 'English';
+    button.setAttribute('aria-label', lang === 'en' ? 'Switch language to Arabic' : 'Switch language to English');
+    button.setAttribute('title', lang === 'en' ? 'Switch to Arabic' : 'Switch to English');
+  });
+}
+
 function applyLang() {
+  syncLanguageToggle();
   if (getLangPreference() !== 'en') {
     document.documentElement.classList.remove('sl-lang-pending');
     return;
