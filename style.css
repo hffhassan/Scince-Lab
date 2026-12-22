@@ -95,3 +95,31 @@ html[lang="ar"] .lang-en{display:none!important}
 @media(max-width:700px){.knowledge-promo{grid-template-columns:1fr;padding:18px}.science-card{padding:16px}.science-toc a{flex:1 1 auto;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{header,.tb,footer,.science-toc,.by,.bb,.bo{display:none!important}body{background:#fff;color:#000}main{max-width:none;margin:0;padding:0}.science-card,.science-intro{break-inside:avoid;box-shadow:none;border:1px solid #aaa}.science-intro{background:#fff;color:#000}.science-intro p{color:#222}}
+
+
+/* ScienceLab 2026 unified page polish */
+:root{color-scheme:light;--sl-navy:#172b42;--sl-blue:#285f8d;--sl-blue-2:#397fb5;--sl-gold:#ffd343;--sl-line:#dbe5ee;--sl-muted:#526477;--sl-surface:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:#f3f6fa;color:#1d2937;line-height:1.65}
+header{background:linear-gradient(115deg,#1e3a5f 0%,#3776ab 100%);box-shadow:0 5px 18px rgba(18,45,72,.12)}
+.nw{gap:16px}
+.logo{letter-spacing:.01em}
+.m{align-items:stretch;flex-wrap:wrap;gap:3px}
+.m>li>a{border-radius:8px;padding:14px 12px;transition:background .18s,color .18s}
+.m>li:hover>a,.m>li:focus-within>a,.m>li.open>a{background:rgba(10,25,40,.24);color:#ffe17a}
+.dd{border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(15,35,55,.22);overflow:hidden}
+.bn{background:linear-gradient(115deg,#172f4d,#285f8d 70%,#397fb5);padding-block:clamp(24px,4vw,42px)}
+main{max-width:1180px;margin-block:clamp(22px,4vw,42px)}
+.hero,.c,.box,.science-card,.knowledge-promo{box-shadow:0 8px 24px rgba(27,54,79,.055);border-color:var(--sl-line)}
+.hero,.c,.box,.science-card{border-radius:14px}
+.c,.box{transition:transform .18s,box-shadow .18s}
+.c:hover,.box:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,54,79,.09)}
+.by,.bb,.bo{transition:transform .16s,box-shadow .16s,background .16s}
+.by:hover,.bb:hover,.bo:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(30,58,95,.14)}
+footer{background:#172b42;border-top-color:#ffd343}
+.site-map{gap:clamp(18px,3vw,30px)}
+.site-map a{line-height:1.6}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #e2ad24;outline-offset:3px;border-radius:5px}
+@media(max-width:900px){.nw{align-items:center}.m{gap:5px}.m>li>a{padding:12px 15px}.m>li{overflow:visible}}
+@media(max-width:600px){main{margin-block:18px}.bn{padding-block:24px}.hero{padding:18px}.site-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c,.box,.by,.bb,.bo{transition:none}}
