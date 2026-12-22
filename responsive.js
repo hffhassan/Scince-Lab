@@ -9,6 +9,19 @@
     return en ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة');
   };
 
+  function ensureLibraryLink() {
+    const menu = document.querySelector('header .m');
+    if (menu && !menu.querySelector('a[href="/science-library"]')) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '/science-library';
+      link.innerHTML = '<span class="lang-ar">المكتبة العلمية</span><span class="lang-en">Science Library</span>';
+      item.appendChild(link);
+      const settings = menu.querySelector('a[href="/settings"]')?.parentElement;
+      if (settings) menu.insertBefore(item, settings); else menu.appendChild(item);
+    }
+  }
+
   function ensureButton() {
     const nw = document.querySelector('header .nw');
     const menu = nw && nw.querySelector('.m');
@@ -58,6 +71,7 @@
   const onChange = () => { if (!MQ.matches) closeAll(); };
   MQ.addEventListener ? MQ.addEventListener('change', onChange) : MQ.addListener(onChange);
 
+  ensureLibraryLink();
   ensureButton();
-  document.addEventListener('DOMContentLoaded', ensureButton);
+  document.addEventListener('DOMContentLoaded', () => { ensureLibraryLink(); ensureButton(); });
 })();
