@@ -737,7 +737,8 @@ function slSmart(raw) {
 
 function syncLanguageToggle() {
   const lang = getLangPreference();
-  document.querySelectorAll('button[onclick*="toggleLang"]').forEach(button => {
+  document.querySelectorAll('button[onclick*="toggleLang"], #lab-language').forEach(button => {
+    button.setAttribute('data-no-translate', 'true');
     button.textContent = lang === 'en' ? 'العربية' : 'English';
     button.setAttribute('aria-label', lang === 'en' ? 'Switch language to Arabic' : 'Switch language to English');
     button.setAttribute('title', lang === 'en' ? 'Switch to Arabic' : 'Switch to English');
@@ -758,9 +759,17 @@ function slTranslateValue(value) {
 }
 function slTranslateNode(root) {
   if (!root) return;
+  if (root.nodeType === 1 && root.closest('[data-no-translate]')) return;
+  if (root.nodeType === 3) {
+    if (root.parentElement?.closest('[data-no-translate]')) return;
+    root.nodeValue = slTranslateValue(root.nodeValue); return;
+  }
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
   let node;
-  while ((node = walker.nextNode())) node.nodeValue = slTranslateValue(node.nodeValue);
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('[data-no-translate]')) continue;
+    node.nodeValue = slTranslateValue(node.nodeValue);
+  }
   if (root.nodeType === 1) {
     const attrs = ['title','placeholder','aria-label','alt','value'];
     for (const attr of attrs) if (root.hasAttribute(attr)) root.setAttribute(attr, slTranslateValue(root.getAttribute(attr)));
@@ -769,30 +778,79 @@ function slTranslateNode(root) {
     });
   }
 }
+Object.assign(dict, {
+  "ويندوز": "Windows",
+  "أندرويد": "Android",
+  "معرفة ScienceLab": "ScienceLab Knowledge",
+  "ScienceLab • المعرفة": "ScienceLab • Knowledge",
+  "لم يتم العثور على الصفحة": "PAGE NOT FOUND"
+});
+
+const SL_EN_DICT = Object.entries(dict).reduce((out,[ar,en])=>{if(typeof en==="string"&&!out.some(x=>x.en===en))out.push({en,ar});return out;},[]).sort((a,b)=>b.en.length-a.en.length);
+function slTranslateEnglishValue(value) {
+  if(!value)return value;
+  const trimmed=value.trim();
+  const exact=SL_EN_DICT.find(x=>x.en===trimmed);
+  if(exact)return value.replace(trimmed,exact.ar);
+  let translated=value;
+  for(const item of SL_EN_DICT){
+    if(item.en.length>2&&translated.includes(item.en)){
+      translated=translated.split(item.en).join(item.ar);
+    }
+  }
+  return translated;
+}
+function slTranslateEnglishNode(root) {
+  if(!root)return;
+  if(root.nodeType===1&&root.closest('[data-no-translate]'))return;
+  if(root.nodeType===3){
+    if(root.parentElement?.closest('[data-no-translate]'))return;
+    root.nodeValue=slTranslateEnglishValue(root.nodeValue);return;
+  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
+  let node;
+  while((node=walker.nextNode())){
+    if(node.parentElement?.closest('.lang-en,[data-no-translate]'))continue;
+    node.nodeValue=slTranslateEnglishValue(node.nodeValue);
+  }
+  if(root.nodeType===1){
+    const attrs=['title','placeholder','aria-label','alt','value'];
+    for(const attr of attrs)if(root.hasAttribute(attr))root.setAttribute(attr,slTranslateEnglishValue(root.getAttribute(attr)));
+    root.querySelectorAll('[title],[placeholder],[aria-label],[alt],[value]').forEach(el=>{
+      if(el.closest('.lang-en,[data-no-translate]'))return;
+      for(const attr of attrs)if(el.hasAttribute(attr))el.setAttribute(attr,slTranslateEnglishValue(el.getAttribute(attr)));
+    });
+  }
+}
 function applyLang() {
   syncLanguageToggle();
-  const lang = getLangPreference();
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
-  if (lang !== 'en') {
-    document.documentElement.classList.remove('sl-lang-pending');
-    return;
+  const lang=getLangPreference();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  if(lang==='en'){
+    document.title=slTranslateValue(document.title);
+    document.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach(meta=>{
+      if(meta.hasAttribute('content'))meta.setAttribute('content',slTranslateValue(meta.getAttribute('content')));
+    });
+    slTranslateNode(document.body);
+  }else{
+    document.title=slTranslateEnglishValue(document.title);
+    document.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach(meta=>{
+      if(meta.hasAttribute('content'))meta.setAttribute('content',slTranslateEnglishValue(meta.getAttribute('content')));
+    });
+    slTranslateEnglishNode(document.body);
   }
-  document.title = slTranslateValue(document.title);
-  document.querySelectorAll('meta[name="description"], meta[property^="og:"]').forEach(meta => {
-    if (meta.hasAttribute('content')) meta.setAttribute('content', slTranslateValue(meta.getAttribute('content')));
-  });
-  slTranslateNode(document.body);
   document.documentElement.classList.remove('sl-lang-pending');
-  if (!window.__slTranslationObserver && document.body) {
-    window.__slTranslationObserver = new MutationObserver(records => {
-      for (const record of records) {
-        for (const added of record.addedNodes) {
-          if (added.nodeType === 1 || added.nodeType === 3) slTranslateNode(added);
+  if(!window.__slTranslationObserver&&document.body){
+    window.__slTranslationObserver=new MutationObserver(records=>{
+      const english=getLangPreference()==='en';
+      for(const record of records)for(const added of record.addedNodes){
+        if(added.nodeType===1||added.nodeType===3){
+          if(english)slTranslateNode(added);else slTranslateEnglishNode(added);
         }
       }
     });
-    window.__slTranslationObserver.observe(document.body, { childList: true, subtree: true });
+    window.__slTranslationObserver.observe(document.body,{childList:true,subtree:true});
   }
 }
 

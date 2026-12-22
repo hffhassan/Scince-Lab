@@ -9,6 +9,32 @@
     return en ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة');
   };
 
+  function ensureLibraryLink() {
+    const menu = document.querySelector('header .m');
+    if (menu && !menu.querySelector('a[href="/science-library"]')) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '/science-library';
+      link.innerHTML = '<span class="lang-ar">المكتبة العلمية</span><span class="lang-en">Science Library</span>';
+      item.appendChild(link);
+      const settings = menu.querySelector('a[href="/settings"]')?.parentElement;
+      if (settings) menu.insertBefore(item, settings); else menu.appendChild(item);
+    }
+  }
+
+  function ensurePortableGuideLink() {
+    const menu = document.querySelector('header .m');
+    const support = menu?.querySelector('a[href="/installwindows"]');
+    const dropdown = support?.nextElementSibling;
+    if (!dropdown || !dropdown.classList.contains('dd') || dropdown.querySelector('a[href="/portableguide"]')) return;
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '/portableguide';
+    link.innerHTML = '<span class="lang-ar">دليل النسخة المحمولة</span><span class="lang-en">Portable edition guide</span>';
+    item.appendChild(link);
+    dropdown.appendChild(item);
+  }
+
   function ensureButton() {
     const nw = document.querySelector('header .nw');
     const menu = nw && nw.querySelector('.m');
@@ -58,6 +84,8 @@
   const onChange = () => { if (!MQ.matches) closeAll(); };
   MQ.addEventListener ? MQ.addEventListener('change', onChange) : MQ.addListener(onChange);
 
+  ensureLibraryLink();
+  ensurePortableGuideLink();
   ensureButton();
-  document.addEventListener('DOMContentLoaded', ensureButton);
+  document.addEventListener('DOMContentLoaded', () => { ensureLibraryLink(); ensurePortableGuideLink(); ensureButton(); });
 })();
