@@ -325,9 +325,7 @@ const dict = {
   "سياسة خصوصية MediaFire": "MediaFire Privacy Policy",
   "تُستضاف ملفات التنزيل على MediaFire، وتخضع الخدمة لشروطها وسياساتها الخاصة. راجع": "Downloads are hosted on MediaFire, which is subject to its own terms and policies. See",
   "شروط استخدام MediaFire": "MediaFire Terms of Service",
-  "تطبيق iOS": "iOS App",
   "تحميل ScienceLab.ipa": "Download ScienceLab.ipa",
-  "تطبيق iOS | 93 MB": "iOS App | 93 MB",
   "حزمة IPA (93 MB).": "IPA package (93 MB).",
   "تطبيق ScienceLab لأجهزة iPhone وiPad بصيغة IPA (الإصدار 2.0).": "ScienceLab for iPhone and iPad as an IPA file (version 2.0).",
   "ملف IPA ليس من متجر التطبيقات، لذلك لا يُثبَّت بالضغط عليه مباشرة؛ يحتاج إلى توقيعه وتثبيته بأداة تثبيت جانبي مثل AltStore أو Sideloadly.": "The IPA file is not from the App Store, so it cannot be installed by simply tapping it; it must be signed and installed with a sideloading tool such as AltStore or Sideloadly.",
@@ -340,6 +338,82 @@ const dict = {
   "الأحياء": "Biology",
   "الرياضيات": "Mathematics",
   "استكشف المكتبة العلمية": "Explore the science library",
+
+  "الإصدار 2.0": "Version 2.0",
+  "إصلاح بعض المشاكل وتحسين استقرار البرنامج.": "Bug fixes and improved application stability.",
+  "تاريخ النشر: 30 نوفمبر 2026.": "Release date: November 30, 2026.",
+  "إعداد وتطوير المختبر:": "Lab preparation and development:",
+  "تطوير نسخ التنصيب (Windows & Android) والموقع:": "Windows and Android installers and website development:",
+  "الصفحة الرسمية للأستاذ دريد الجنابي:": "Official page of Mr. Duraid Alkanabi:",
+  "هل يعمل دون إنترنت؟": "Does it work offline?",
+  "يذكر وصف الإصدار 2.0 أنه يدعم العمل دون اتصال.": "The Version 2.0 description states that it supports offline use.",
+  "التحديث إلى إصدار أحدث": "Updating to a newer version",
+  "نزّل النسخة من": "Download the release from",
+  "مركز التحميل الرسمي": "the official download center",
+  "وتحقق من رقم الإصدار وسلامة الملف قبل تشغيله. لا تحذف بيانات التطبيق يدوياً أثناء التحديث.": "Verify the version and file integrity before running it. Do not manually delete app data during an update.",
+  "وصف الإصدار 2.0 يذكر دعم العمل دون اتصال بعد التنزيل والتثبيت. قد تحتاج الإنترنت لتنزيل الملفات أو فتح الروابط الخارجية.": "Version 2.0 is described as supporting offline use after download and installation. Internet access may still be needed to download files or open external links.",
+  "هل يعمل على التلفاز والشاشات الذكية؟": "Does it work on TVs and smart displays?",
+  "يعتمد ذلك على نظام الجهاز وإصدار Android ودعم تثبيت APK؛ لا يمكن ضمان التوافق مع جميع الأجهزة.": "Compatibility depends on the device operating system, Android version, and APK installation support; compatibility cannot be guaranteed for every device.",
+  "ما المعلومات المطلوبة عند طلب الدعم؟": "What information should I include when requesting support?",
+  "اذكر نظام التشغيل وإصداره، وطراز الجهاز، واسم ملف التثبيت، ورسالة الخطأ وخطوات تكرار المشكلة. أخفِ بياناتك الخاصة.": "Include the operating system and version, device model, installer filename, error message, and steps to reproduce the issue. Hide private information.",
+  "تجد روابط التنزيل في": "Find download links in",
+  "بصمات SHA-256 للإصدار 2.0": "Version 2.0 SHA-256 checksums",
+  "فحص SHA-256 في Windows": "Checking SHA-256 on Windows",
+  "افتح PowerShell داخل مجلد الملف ونفّذ الأمر التالي مع استبدال الاسم باسم الملف الفعلي:": "Open PowerShell in the file's folder and run the following command, replacing the sample name with the actual filename:",
+  "قارن البصمة كاملة بالبصمة المنشورة للملف نفسه؛ لا تقارن ملفات مختلفة.": "Compare the complete hash with the published hash for that exact file; do not compare different files.",
+  "ماذا تعني مطابقة البصمة؟": "What does a matching checksum mean?",
+  "تعني أن محتوى الملف يطابق المحتوى الذي نُشرت بصمته، وتساعد على كشف التلف أو التغيير. لكنها لا تثبت وحدها هوية الناشر أو خلو البرنامج من المخاطر.": "It means the file content matches the content represented by the published checksum and helps detect corruption or changes. It does not, by itself, prove the publisher's identity or that the software is risk-free.",
+  "مصدر التنزيل": "Download source",
+  "ابدأ من": "Start at",
+  "تحقق من اسم الإصدار وامتداد الملف.": "Check the release name and file extension.",
+  "تجنب الروابط والملفات مجهولة المصدر.": "Avoid links and files from unknown sources.",
+  "عند فشل التحقق": "If verification fails",
+  "لا تثبّت الملف ولا تحاول تجاوز التحذير. احذفه وأعد تنزيله من المصدر الرسمي، ثم أعد الفحص.": "Do not install the file or bypass the warning. Delete it, download it again from the official source, and repeat the check.",
+  "تعذر التثبيت": "Installation failed",
+  "تأكد من توافق نظامك مع": "Make sure your system meets",
+  "المتطلبات المعلنة": "the stated requirements",
+  "وأعد تنزيل الملف من صفحة المشروع الرسمية إذا كان التنزيل غير مكتمل.": "and download the file again from the official project page if the download was incomplete.",
+  "لم يبدأ التنزيل": "The download did not start",
+  "تحقق من اتصالك، ثم أعد فتح رابط الإصدار الرسمي من": "Check your connection, then reopen the official release link from",
+  "ظهر تحذير SmartScreen أو برنامج الحماية": "SmartScreen or antivirus displayed a warning",
+  "لا تضغط «تشغيل على أي حال» لمجرد تجاوز الرسالة. تحقق من مصدر التنزيل والتوقيع أو البصمة إن توفرت. لا تشغّل الملف إذا تعذر التحقق منه؛ راجع": "Do not click “Run anyway” just to dismiss the message. Verify the download source and its signature or checksum, if available. Do not run the file if you cannot verify it; read",
+  "إرشادات الأمان": "the security guidance",
+  "التحميل لا يكتمل": "The download does not complete",
+  "تحقق من الاتصال والمساحة المتاحة.": "Check your connection and available storage.",
+  "أعد التنزيل من": "Download it again from",
+  "المركز الرسمي": "the official center",
+  "لا تستخدم ملفات من مصادر مجهولة.": "Do not use files from unknown sources.",
+  "Windows يعرض تحذيراً أمنياً": "Windows displays a security warning",
+  "لا تعطل الحماية. تحقق من مصدر الملف وبصمة SHA-256 المنشورة، وافحصه. إذا بقي التحذير أو تعذر التحقق، لا تشغّله.": "Do not disable protection. Verify the file source and published SHA-256 checksum, then scan it. If the warning remains or verification fails, do not run it.",
+  "تعذر تثبيت APK": "APK installation failed",
+  "تأكد من أن الملف كامل ومن المصدر الرسمي، وتوفر مساحة كافية وتوافق إصدار Android. لا تحذف النسخة السابقة قبل التحقق من ملف التحديث.": "Make sure the file is complete and from the official source, that enough storage is available, and that your Android version is compatible. Do not uninstall the previous version before verifying the update file.",
+  "شاشة بيضاء أو إغلاق مفاجئ": "Blank screen or unexpected app closure",
+  "أعد تشغيل الجهاز وتحقق من تحديث النظام والمساحة. إذا استمرت المشكلة، سجّل طراز الجهاز وإصدار النظام ورسالة الخطأ أو سجل النظام إن توفر.": "Restart the device and check for system updates and available storage. If the issue continues, note the device model, operating system version, error message, and system log if available.",
+  "اللغة لا تتغير": "The language does not change",
+  "تأكد من تفعيل JavaScript، ثم أعد تحميل الصفحة. جرّب نافذة خاصة إذا استمرت المشكلة.": "Make sure JavaScript is enabled, then reload the page. Try a private window if the issue continues.",
+  "؛ حجم الحزمة هو حجم التنزيل وليس بالضرورة المساحة النهائية بعد التثبيت.": "; package size is the download size and may differ from the final installed size.",
+  "، أو أزل التطبيق من إعدادات التطبيقات في Windows. لا تحذف مجلدًا قبل نسخ ملفاتك المهمة.": ", or uninstall the app from Windows Apps settings. Back up important files before deleting any folder.",
+  "النسخ السابقة من برنامج مختبر دريد التفاعلي — ScienceLab": "Previous releases of Duraid Interactive Lab — ScienceLab",
+  "الإصدار السابق المستقر لأنظمة Windows وAndroid، ويتضمن قسم الرياضيات للمرحلة المتوسطة.": "The previous stable release for Windows and Android, including the Mathematics section for intermediate grades.",
+  "تم الاحتفاظ بهذه النسخة للأشخاص الذين يحتاجون إلى إصدار 1.70.": "This release is retained for users who need Version 1.70.",
+  "تنزيل نسخة Windows (EXE)": "Download Windows version (EXE)",
+  "تنزيل نسخة Android (APK)": "Download Android version (APK)",
+  "قد تحتاج إلى السماح بالتثبيت من هذا المصدر على Android عند تثبيت ملف APK.": "You may need to allow installation from this source on Android when installing the APK.",
+  "الإصدار الأولي المستقر لأنظمة Windows وAndroid قبل إضافة مختبر الرياضيات.": "The initial stable release for Windows and Android, before the Mathematics Lab was added.",
+  "لا تتوفر روابط تنزيل لهذا الإصدار حاليًا. يمكنك الانتقال إلى": "Download links for this release are currently unavailable. You can visit",
+  "للحصول على الإصدار الحالي.": "to get the current release.",
+  "تشغيل المختبر": "Open Lab",
+  "تشغيل المختبر أونلاين": "Run ScienceLab Online",
+  "استخدم المختبر مباشرةً من المتصفح دون تنزيل أو تثبيت. يتطلب اتصالاً بالإنترنت.": "Use the lab directly in your browser without downloading or installing. An internet connection is required.",
+  "تشغيل المختبر | ScienceLab": "Open Lab | ScienceLab",
+  "العودة للموقع": "Back to website",
+  "ملء الشاشة": "Full screen",
+  "جاري تشغيل مختبر ScienceLab": "Starting ScienceLab",
+  "يرجى الانتظار أثناء تحميل المختبر وتشغيله. قد تستغرق العملية من 30 ثانية إلى دقيقة، حسب سرعة اتصال الإنترنت وأداء الجهاز.": "Please wait while the lab loads and starts. This may take 30 seconds to one minute, depending on your internet connection and device performance.",
+  "لا تغلق الصفحة أثناء التحميل.": "Please keep this page open while it loads.",
+  "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab download website",
+  "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها. راجع": "The website pages are hosted on Firebase. This service may process connection data needed to provide its services. See"
+
 };
 
 function getLangPreference() {
@@ -381,29 +455,53 @@ function syncLanguageToggle() {
   });
 }
 
+const SL_DICT_KEYS = Object.keys(dict).sort((a,b) => b.length - a.length);
+function slTranslateValue(value) {
+  if (!value || !SL_AR.test(value)) return value;
+  const trimmed = value.trim();
+  const smart = slSmart(trimmed);
+  if (smart != null) return value.replace(trimmed, smart);
+  let translated = value;
+  for (const key of SL_DICT_KEYS) {
+    if (key.length > 1 && translated.includes(key)) translated = translated.split(key).join(dict[key]);
+  }
+  return translated.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?');
+}
+function slTranslateNode(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) node.nodeValue = slTranslateValue(node.nodeValue);
+  if (root.nodeType === 1) {
+    const attrs = ['title','placeholder','aria-label','alt','value'];
+    for (const attr of attrs) if (root.hasAttribute(attr)) root.setAttribute(attr, slTranslateValue(root.getAttribute(attr)));
+    root.querySelectorAll('[title],[placeholder],[aria-label],[alt],[value]').forEach(el => {
+      for (const attr of attrs) if (el.hasAttribute(attr)) el.setAttribute(attr, slTranslateValue(el.getAttribute(attr)));
+    });
+  }
+}
 function applyLang() {
   syncLanguageToggle();
-  if (getLangPreference() !== 'en') {
+  const lang = getLangPreference();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  if (lang !== 'en') {
     document.documentElement.classList.remove('sl-lang-pending');
     return;
   }
-  document.documentElement.lang = 'en';
-  document.documentElement.dir = 'ltr'; if (location.pathname.includes('developer')) { document.body.innerHTML = document.body.innerHTML.replace(/الأستاذ\s+دريد\s+الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب\s+حسن\s+الزهيري/g, 'Student Hassan Alzuhairi'); } if (location.pathname.includes('developer')) { document.querySelectorAll('.box p, main p').forEach(p => { p.innerHTML = p.innerHTML.replace(/الأستاذ دريد الجنابي/g, 'Mr. Duraid Alkanabi').replace(/الطالب حسن الزهيري/g, 'Student Hassan Alzuhairi'); }); } Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (document.title.includes(k)) document.title = document.title.replace(k, dict[k]); });
-
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-  let node;
-  while ((node = walk.nextNode())) {
-    const raw = node.nodeValue.trim(); if (raw && SL_AR.test(raw)) { const sm = slSmart(raw); if (sm != null) { node.nodeValue = node.nodeValue.replace(raw, () => sm); continue; } }
-    if (raw && dict[raw]) node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
-    if (raw) { Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k => { if (k.length > 1 && node.nodeValue.includes(k)) node.nodeValue = node.nodeValue.replace(k, dict[k]); }); } node.nodeValue = node.nodeValue.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?'); if (false) {
-      node.nodeValue = node.nodeValue.replace(raw, dict[raw]);
-    }
-  }
-  document.querySelectorAll('input[placeholder]').forEach(inp => {
-    if (inp.placeholder === 'اسم النسخة') inp.placeholder = 'Release Name';
-    if (inp.placeholder === 'رابط التحميل') inp.placeholder = 'Download URL';
-  });
+  document.title = slTranslateValue(document.title);
+  slTranslateNode(document.body);
   document.documentElement.classList.remove('sl-lang-pending');
+  if (!window.__slTranslationObserver && document.body) {
+    window.__slTranslationObserver = new MutationObserver(records => {
+      for (const record of records) {
+        for (const added of record.addedNodes) {
+          if (added.nodeType === 1 || added.nodeType === 3) slTranslateNode(added);
+        }
+      }
+    });
+    window.__slTranslationObserver.observe(document.body, { childList: true, subtree: true });
+  }
 }
 
 applyLang();
