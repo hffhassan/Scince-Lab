@@ -320,16 +320,7 @@ const dict = {
   "صفحة الأمان والفحص": "Security and verification page",
   "تجد روابط التنزيل في": "Find download links in",
   "، وبصمات SHA-256 أدناه.": ", and the SHA-256 hashes below.",
-  "تُستضاف صفحات الموقع على Firebase، وتُستضاف ملفات التنزيل على MediaFire. قد تعالج هاتان الخدمتان بيانات الاتصال اللازمة لتقديم خدماتهما. راجع": "The site is hosted on Firebase, and downloads on MediaFire. These services may process connection data needed to provide their services. See",
   "سياسة خصوصية Firebase": "Firebase Privacy Policy",
-  "سياسة خصوصية MediaFire": "MediaFire Privacy Policy",
-  "تُستضاف ملفات التنزيل على MediaFire، وتخضع الخدمة لشروطها وسياساتها الخاصة. راجع": "Downloads are hosted on MediaFire, which is subject to its own terms and policies. See",
-  "شروط استخدام MediaFire": "MediaFire Terms of Service",
-  "تحميل ScienceLab.ipa": "Download ScienceLab.ipa",
-  "حزمة IPA (93 MB).": "IPA package (93 MB).",
-  "تطبيق ScienceLab لأجهزة iPhone وiPad بصيغة IPA (الإصدار 2.0).": "ScienceLab for iPhone and iPad as an IPA file (version 2.0).",
-  "ملف IPA ليس من متجر التطبيقات، لذلك لا يُثبَّت بالضغط عليه مباشرة؛ يحتاج إلى توقيعه وتثبيته بأداة تثبيت جانبي مثل AltStore أو Sideloadly.": "The IPA file is not from the App Store, so it cannot be installed by simply tapping it; it must be signed and installed with a sideloading tool such as AltStore or Sideloadly.",
-  "يفتح زر التحميل صفحة الملف على MediaFire، ثم اضغط Download هناك.": "The download button opens the file page on MediaFire; press Download there.",
   "المكتبة العلمية": "Science Library",
   "بوابتك إلى المعرفة العلمية": "Your gateway to scientific knowledge",
   "تصفّح مرجعًا تعليميًا مبسّطًا في الكيمياء والفيزياء والأحياء والرياضيات، مع مفاهيم أساسية ومصطلحات ووحدات علمية.": "Explore an accessible reference to chemistry, physics, biology, and mathematics, with core concepts, terminology, and scientific units.",
@@ -414,8 +405,6 @@ const dict = {
   "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab download website",
   "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها. راجع": "The website pages are hosted on Firebase. This service may process connection data needed to provide its services. See"
 
-  "تطبيق iOS": "iOS App",
-  "تطبيق iOS | 93 MB": "iOS App | 93 MB",
 };
 
 function getLangPreference() {
@@ -521,8 +510,6 @@ async function syncLiveReleases() {
       try {
         const parsed = new URL(href);
         const isGitHubRelease = parsed.hostname === "github.com" && parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/");
-        const isMediaFireDirect = /^download\d+\.mediafire\.com$/i.test(parsed.hostname);
-        if (parsed.protocol === "https:" && (isGitHubRelease || isMediaFireDirect)) {
           anchor.href = parsed.href;
         }
       } catch {}
