@@ -202,6 +202,10 @@
     ],
     "rewrites": [
       {
+        "source": "/lab",
+        "destination": "/lab.html"
+      },
+      {
         "source": "/androidapk",
         "destination": "/androidapk.html"
       },
