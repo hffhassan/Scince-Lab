@@ -335,6 +335,10 @@ const dict = {
   "المكتبة العلمية": "Science Library",
   "بوابتك إلى المعرفة العلمية": "Your gateway to scientific knowledge",
   "تصفّح مرجعًا تعليميًا مبسّطًا في الكيمياء والفيزياء والأحياء والرياضيات، مع مفاهيم أساسية ومصطلحات ووحدات علمية.": "Explore an accessible reference to chemistry, physics, biology, and mathematics, with core concepts, terminology, and scientific units.",
+  "الكيمياء": "Chemistry",
+  "الفيزياء": "Physics",
+  "الأحياء": "Biology",
+  "الرياضيات": "Mathematics",
   "استكشف المكتبة العلمية": "Explore the science library",
 };
 
