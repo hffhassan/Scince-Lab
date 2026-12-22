@@ -758,6 +758,7 @@ function slTranslateValue(value) {
 }
 function slTranslateNode(root) {
   if (!root) return;
+  if (root.nodeType === 3) { root.nodeValue = slTranslateValue(root.nodeValue); return; }
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
   let node;
   while ((node = walker.nextNode())) node.nodeValue = slTranslateValue(node.nodeValue);
@@ -785,6 +786,7 @@ function slTranslateEnglishValue(value) {
 }
 function slTranslateEnglishNode(root) {
   if(!root)return;
+  if(root.nodeType===3){root.nodeValue=slTranslateEnglishValue(root.nodeValue);return;}
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
   let node;
   while((node=walker.nextNode())){
