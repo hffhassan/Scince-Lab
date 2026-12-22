@@ -737,7 +737,8 @@ function slSmart(raw) {
 
 function syncLanguageToggle() {
   const lang = getLangPreference();
-  document.querySelectorAll('button[onclick*="toggleLang"]').forEach(button => {
+  document.querySelectorAll('button[onclick*="toggleLang"], #lab-language').forEach(button => {
+    button.setAttribute('data-no-translate', 'true');
     button.textContent = lang === 'en' ? 'العربية' : 'English';
     button.setAttribute('aria-label', lang === 'en' ? 'Switch language to Arabic' : 'Switch language to English');
     button.setAttribute('title', lang === 'en' ? 'Switch to Arabic' : 'Switch to English');
@@ -758,10 +759,17 @@ function slTranslateValue(value) {
 }
 function slTranslateNode(root) {
   if (!root) return;
-  if (root.nodeType === 3) { root.nodeValue = slTranslateValue(root.nodeValue); return; }
+  if (root.nodeType === 1 && root.closest('[data-no-translate]')) return;
+  if (root.nodeType === 3) {
+    if (root.parentElement?.closest('[data-no-translate]')) return;
+    root.nodeValue = slTranslateValue(root.nodeValue); return;
+  }
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
   let node;
-  while ((node = walker.nextNode())) node.nodeValue = slTranslateValue(node.nodeValue);
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('[data-no-translate]')) continue;
+    node.nodeValue = slTranslateValue(node.nodeValue);
+  }
   if (root.nodeType === 1) {
     const attrs = ['title','placeholder','aria-label','alt','value'];
     for (const attr of attrs) if (root.hasAttribute(attr)) root.setAttribute(attr, slTranslateValue(root.getAttribute(attr)));
@@ -794,18 +802,22 @@ function slTranslateEnglishValue(value) {
 }
 function slTranslateEnglishNode(root) {
   if(!root)return;
-  if(root.nodeType===3){root.nodeValue=slTranslateEnglishValue(root.nodeValue);return;}
+  if(root.nodeType===1&&root.closest('[data-no-translate]'))return;
+  if(root.nodeType===3){
+    if(root.parentElement?.closest('[data-no-translate]'))return;
+    root.nodeValue=slTranslateEnglishValue(root.nodeValue);return;
+  }
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
   let node;
   while((node=walker.nextNode())){
-    if(node.parentElement?.closest('.lang-en'))continue;
+    if(node.parentElement?.closest('.lang-en,[data-no-translate]'))continue;
     node.nodeValue=slTranslateEnglishValue(node.nodeValue);
   }
   if(root.nodeType===1){
     const attrs=['title','placeholder','aria-label','alt','value'];
     for(const attr of attrs)if(root.hasAttribute(attr))root.setAttribute(attr,slTranslateEnglishValue(root.getAttribute(attr)));
     root.querySelectorAll('[title],[placeholder],[aria-label],[alt],[value]').forEach(el=>{
-      if(el.closest('.lang-en'))return;
+      if(el.closest('.lang-en,[data-no-translate]'))return;
       for(const attr of attrs)if(el.hasAttribute(attr))el.setAttribute(attr,slTranslateEnglishValue(el.getAttribute(attr)));
     });
   }
