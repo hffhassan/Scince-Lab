@@ -400,7 +400,7 @@ async function syncLiveReleases() {
     if (!response.ok) return;
     const data = await response.json();
     if (!data || typeof data.version !== "string") return;
-    document.querySelectorAll(".tb span:last-child").forEach(el => { el.textContent = "v" + data.version; });
+    document.querySelectorAll(".tb [data-release-version]").forEach(el => { el.textContent = "v" + data.version; });
     document.querySelectorAll("[data-release-url]").forEach(anchor => {
       const href = data[anchor.dataset.releaseUrl];
       if (typeof href !== "string") return;
