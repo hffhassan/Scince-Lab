@@ -14,8 +14,21 @@
 .actions{display:flex;align-items:center;gap:8px}
 button,.back{border:1px solid #64748b;border-radius:6px;padding:7px 12px;background:#334155;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
 button:hover,.back:hover{background:#475569}
-#lab-frame{display:block;width:100%;height:calc(100dvh - 48px);border:0;background:#fff}
-@media(max-width:520px){.toolbar{padding:0 8px;height:46px}.back,button{padding:6px 8px;font-size:13px}#lab-frame{height:calc(100dvh - 46px)}}
+.stage{position:relative;width:100%;height:calc(100dvh - 48px);background:#fff}
+#lab-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+#loading-notice{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#101923;color:#f1f5f9}
+#loading-notice[hidden]{display:none}
+.spinner{width:38px;height:38px;border:4px solid #475569;border-top-color:#ffd343;border-radius:50%;animation:spin .9s linear infinite}
+#loading-notice h1{margin:0;font-size:clamp(20px,3vw,28px);color:#ffd343}
+#loading-notice p{max-width:620px;margin:0;font-size:16px;line-height:1.9}
+#loading-notice .hint{color:#cbd5e1;font-size:14px}
+.lang-en{display:none}
+body.english .lang-ar{display:none}
+body.english .lang-en{display:inline}
+body.english #loading-notice{direction:ltr}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.toolbar{padding:0 8px;height:46px}.back,button{padding:6px 8px;font-size:13px}.stage{height:calc(100dvh - 46px)}#loading-notice{padding:20px}#loading-notice p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style>
 </head>
 <body>
@@ -26,10 +39,22 @@ button:hover,.back:hover{background:#475569}
 <button id="fullscreen" type="button"><span class="lang-ar">ملء الشاشة</span><span class="lang-en">Fullscreen</span></button>
 </div>
 </div>
+<main class="stage">
+<div id="loading-notice" role="status" aria-live="polite">
+<div class="spinner" aria-hidden="true"></div>
+<h1><span class="lang-ar">جاري تشغيل مختبر ScienceLab</span><span class="lang-en">Starting ScienceLab</span></h1>
+<p class="lang-ar">يرجى الانتظار أثناء تحميل المختبر وتشغيله. قد تستغرق العملية من 30 ثانية إلى دقيقة، حسب سرعة اتصال الإنترنت وأداء الجهاز.</p>
+<p class="lang-en">Please wait while the lab loads and starts. This may take 30 seconds to one minute, depending on your internet connection and device performance.</p>
+<p class="hint"><span class="lang-ar">لا تغلق الصفحة أثناء التحميل.</span><span class="lang-en">Please keep this page open while it loads.</span></p>
+</div>
 <iframe id="lab-frame" src="https://sciencelab-lab.web.app/" title="ScienceLab interactive laboratory" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</main>
 <script>
-(()=>{let lang="ar";try{lang=localStorage.getItem("sl_lang")||"ar"}catch{}if(lang!=="en"&&lang!=="ar")lang="ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";})();
-document.getElementById("fullscreen").addEventListener("click",()=>{const frame=document.getElementById("lab-frame");if(frame.requestFullscreen)frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();});
+(()=>{let lang="ar";try{lang=localStorage.getItem("sl_lang")||"ar"}catch{}if(lang!=="en"&&lang!=="ar")lang="ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";document.body.classList.toggle("english",lang==="en");})();
+const frame=document.getElementById("lab-frame");
+const notice=document.getElementById("loading-notice");
+frame.addEventListener("load",()=>{notice.hidden=true;});
+document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();});
 </script>
 </body>
 </html>
