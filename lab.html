@@ -35,6 +35,7 @@ body.english #loading-notice{direction:ltr}
 <div class="toolbar">
 <a class="brand" href="/">ScienceLab</a>
 <a class="back library-link" href="/science-library"><span class="lang-ar">المكتبة العلمية</span><span class="lang-en">Science Library</span></a>
+<button id="lab-language" type="button"><span class="lang-ar">English</span><span class="lang-en">العربية</span></button>
 <div class="actions">
 <a class="back" href="/"><span class="lang-ar">العودة للموقع</span><span class="lang-en">Back to website</span></a>
 <button id="fullscreen" type="button"><span class="lang-ar">ملء الشاشة</span><span class="lang-en">Fullscreen</span></button>
@@ -56,6 +57,7 @@ const frame=document.getElementById("lab-frame");
 const notice=document.getElementById("loading-notice");
 frame.addEventListener("load",()=>{notice.hidden=true;});
 document.getElementById("fullscreen").addEventListener("click",()=>{if(frame.requestFullscreen)frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();});
+document.getElementById("lab-language").addEventListener("click",()=>{const next=document.documentElement.lang==="en"?"ar":"en";try{localStorage.setItem("sl_lang",next)}catch{}location.reload();});
 </script>
 </body>
 </html>
