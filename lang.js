@@ -770,6 +770,14 @@ function slTranslateNode(root) {
     });
   }
 }
+Object.assign(dict, {
+  "ويندوز": "Windows",
+  "أندرويد": "Android",
+  "معرفة ScienceLab": "ScienceLab Knowledge",
+  "ScienceLab • المعرفة": "ScienceLab • Knowledge",
+  "لم يتم العثور على الصفحة": "PAGE NOT FOUND"
+});
+
 const SL_EN_DICT = Object.entries(dict).reduce((out,[ar,en])=>{if(typeof en==="string"&&!out.some(x=>x.en===en))out.push({en,ar});return out;},[]).sort((a,b)=>b.en.length-a.en.length);
 function slTranslateEnglishValue(value) {
   if(!value)return value;
