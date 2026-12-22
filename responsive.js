@@ -22,6 +22,19 @@
     }
   }
 
+  function ensurePortableGuideLink() {
+    const menu = document.querySelector('header .m');
+    const support = menu?.querySelector('a[href="/installwindows"]');
+    const dropdown = support?.nextElementSibling;
+    if (!dropdown || !dropdown.classList.contains('dd') || dropdown.querySelector('a[href="/portableguide"]')) return;
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '/portableguide';
+    link.innerHTML = '<span class="lang-ar">دليل النسخة المحمولة</span><span class="lang-en">Portable edition guide</span>';
+    item.appendChild(link);
+    dropdown.appendChild(item);
+  }
+
   function ensureButton() {
     const nw = document.querySelector('header .nw');
     const menu = nw && nw.querySelector('.m');
@@ -72,6 +85,7 @@
   MQ.addEventListener ? MQ.addEventListener('change', onChange) : MQ.addListener(onChange);
 
   ensureLibraryLink();
+  ensurePortableGuideLink();
   ensureButton();
-  document.addEventListener('DOMContentLoaded', () => { ensureLibraryLink(); ensureButton(); });
+  document.addEventListener('DOMContentLoaded', () => { ensureLibraryLink(); ensurePortableGuideLink(); ensureButton(); });
 })();
