@@ -771,12 +771,26 @@ function slTranslateNode(root) {
 }
 const SL_EN_DICT = Object.entries(dict).reduce((out,[ar,en])=>{if(typeof en==="string"&&!out.some(x=>x.en===en))out.push({en,ar});return out;},[]).sort((a,b)=>b.en.length-a.en.length);
 function slTranslateEnglishValue(value) {
+  if(!value)return value;
+  const trimmed=value.trim();
+  const exact=SL_EN_DICT.find(x=>x.en===trimmed);
+  if(exact)return value.replace(trimmed,exact.ar);
+  let translated=value;
+  for(const item of SL_EN_DICT){
+    if(item.en.length<3||!translated.includes(item.en))continue;
+    const escaped=item.en.replace(/[.*+?^${}()|[\]\\]/g,'\\function slTranslateEnglishValue(value) {
   if (!value || /[\\u0600-\\u06FF]/.test(value)) return value;
   const trimmed=value.trim();
   const exact=SL_EN_DICT.find(x=>x.en===trimmed);
   if(exact)return value.replace(trimmed,exact.ar);
   let translated=value;
   for(const item of SL_EN_DICT){if(item.en.length>2&&translated.includes(item.en))translated=translated.split(item.en).join(item.ar);}
+  return translated;
+}');
+    const left=/^[A-Za-z0-9]/.test(item.en)?'\\b':'';
+    const right=/[A-Za-z0-9]$/.test(item.en)?'\\b':'';
+    translated=translated.replace(new RegExp(left+escaped+right,'g'),item.ar);
+  }
   return translated;
 }
 function slTranslateEnglishNode(root) {
