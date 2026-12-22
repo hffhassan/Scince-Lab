@@ -405,6 +405,57 @@ const dict = {
   "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab download website",
   "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها. راجع": "The website pages are hosted on Firebase. This service may process connection data needed to provide its services. See"
 
+  "اللغة الإنكليزية / اللغة العربية": "English / Arabic",
+  "مختبر دريد": "Duraid Lab",
+  "الرئيسية": "Home",
+  "التحميلات ▾": "Downloads ▾",
+  "جميع النسخ": "All releases",
+  "مُثبِّت ويندوز": "Windows installer",
+  "تطبيق الأندرويد": "Android app",
+  "الدعم ▾": "Support ▾",
+  "تثبيت ويندوز": "Install on Windows",
+  "تثبيت أندرويد": "Install on Android",
+  "إلغاء التثبيت": "Uninstall",
+  "متطلبات التشغيل": "System requirements",
+  "الأمان": "Security",
+  "حل المشاكل": "Troubleshooting",
+  "الأسئلة الشائعة": "FAQ",
+  "المكتبة العلمية": "Science library",
+  "الإصدارات ▾": "Releases ▾",
+  "الإصدار الحالي": "Current version",
+  "الإصدارات السابقة": "Previous releases",
+  "التحديثات": "Changelog",
+  "الخطة": "Roadmap",
+  "حول ▾": "About ▾",
+  "المطور": "Developer",
+  "الخصوصية": "Privacy",
+  "الشروط": "Terms",
+  "إعدادات الموقع": "Site settings",
+  "تشغيل المختبر": "Open Lab",
+  "مختبر دريد التفاعلي (ScienceLab)": "Duraid Interactive Lab (ScienceLab)",
+  "المركز الرسمي لتحميل نسخ البرنامج لأنظمة Windows و Android": "Official download center for Windows and Android",
+  "بيئة علمية تعمل بدون إنترنت": "A scientific environment that works offline",
+  "حمّل أحدث إصدار مستقر من": "Download the latest stable version of",
+  "لويندوز أو أندرويد.": "for Windows or Android.",
+  "شغّل المختبر من المتصفح": "Use ScienceLab in your browser",
+  "تحميل ScienceLab": "Download ScienceLab",
+  "دليل التثبيت": "Installation guide",
+  "التحميل المباشر (v2.0)": "Direct downloads (v2.0)",
+  "بوابتك إلى المعرفة العلمية": "Your gateway to scientific knowledge",
+  "تصفّح مرجعًا تعليميًا مبسّطًا في الكيمياء والفيزياء والأحياء والرياضيات، مع مفاهيم أساسية ومصطلحات ووحدات علمية.": "Explore an accessible reference to chemistry, physics, biology, and mathematics, with core concepts, terminology, and scientific units.",
+  "استكشف المكتبة العلمية": "Explore the science library",
+  "الكيمياء": "Chemistry",
+  "الفيزياء": "Physics",
+  "الأحياء": "Biology",
+  "الرياضيات": "Mathematics",
+  "التحميلات": "Downloads",
+  "مثبت ويندوز": "Windows installer",
+  "الإصدارات": "Releases",
+  "سجل التحديثات": "Changelog",
+  "خطة التطوير": "Development roadmap",
+  "الأمان والفحص": "Security and verification",
+  "شروط الاستخدام": "Terms of use",
+  "جميع الحقوق محفوظة لمختبر دريد التفاعلي | ScienceLab © 2026": "All rights reserved to Duraid Interactive Lab | ScienceLab © 2026",
 };
 
 function getLangPreference() {
@@ -510,8 +561,8 @@ async function syncLiveReleases() {
       try {
         const parsed = new URL(href);
         const isGitHubRelease = parsed.hostname === "github.com" && parsed.pathname.startsWith("/hffhassan/Scince-Lab/releases/download/");
-          anchor.href = parsed.href;
-        }
+        if (parsed.protocol === "https:" && isGitHubRelease) anchor.href = parsed.href;
+      }
       } catch {}
     });
     const checksums = data.sha256 || {};
