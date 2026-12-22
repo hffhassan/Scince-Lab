@@ -414,6 +414,8 @@ const dict = {
   "الموقع الرسمي لتحميل نسخ ScienceLab": "Official ScienceLab download website",
   "تُستضاف صفحات الموقع على Firebase. قد تعالج هذه الخدمة بيانات الاتصال اللازمة لتقديم خدماتها. راجع": "The website pages are hosted on Firebase. This service may process connection data needed to provide its services. See"
 
+  "تطبيق iOS": "iOS App",
+  "تطبيق iOS | 93 MB": "iOS App | 93 MB",
 };
 
 function getLangPreference() {
