@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="شغّل مختبر ScienceLab التفاعلي مباشرةً من المتصفح.">
+<meta name="robots" content="noindex, follow">
+<title>تشغيل المختبر | ScienceLab</title>
+<link rel="icon" href="/atom.ico">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Segoe UI,Tahoma,sans-serif;background:#101923}
+.toolbar{height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;background:#1e2933;color:#fff}
+.brand{font-weight:700;color:#ffd343;text-decoration:none;white-space:nowrap}
+.actions{display:flex;align-items:center;gap:8px}
+button,.back{border:1px solid #64748b;border-radius:6px;padding:7px 12px;background:#334155;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+button:hover,.back:hover{background:#475569}
+#lab-frame{display:block;width:100%;height:calc(100dvh - 48px);border:0;background:#fff}
+@media(max-width:520px){.toolbar{padding:0 8px;height:46px}.back,button{padding:6px 8px;font-size:13px}#lab-frame{height:calc(100dvh - 46px)}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<a class="brand" href="/">ScienceLab</a>
+<div class="actions">
+<a class="back" href="/"><span class="lang-ar">العودة للموقع</span><span class="lang-en">Back to website</span></a>
+<button id="fullscreen" type="button"><span class="lang-ar">ملء الشاشة</span><span class="lang-en">Fullscreen</span></button>
+</div>
+</div>
+<iframe id="lab-frame" src="https://sciencelab-lab.web.app/" title="ScienceLab interactive laboratory" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe>
+<script>
+(()=>{let lang="ar";try{lang=localStorage.getItem("sl_lang")||"ar"}catch{}if(lang!=="en"&&lang!=="ar")lang="ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="en"?"ltr":"rtl";})();
+document.getElementById("fullscreen").addEventListener("click",()=>{const frame=document.getElementById("lab-frame");if(frame.requestFullscreen)frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();});
+</script>
+</body>
+</html>
